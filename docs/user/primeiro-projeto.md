@@ -12,7 +12,7 @@
 
 Neste percurso, um repositório será ligado a uma List do ClickUp. O resultado
 são `.mcp.json` e `.codex/config.toml`, cada um no formato do cliente que os
-consome, iniciando o ClickUpfy com um perfil e IDs fixos, além das cinco skills
+consome, iniciando o ClickUpfy com um perfil e IDs fixos, além das skills
 instaladas no projeto.
 
 Antes de escrever qualquer tarefa, você vai:

@@ -123,7 +123,7 @@ clickupfy agent skill list
 ```
 
 O catálogo deve listar `clickupfy-setup`, `clickupfy-dev`,
-`clickup-issue-create`, `clickup-issue-implement` e `clickupfy-release`. A
+`clickupfy-custom-fields`, `clickup-issue-create`, `clickup-issue-implement` e `clickupfy-release`. A
 presença das skills confirma que os assets foram empacotados junto ao binário.
 
 Antes de executar comandos remotos, [configure um perfil](configuracao.md).

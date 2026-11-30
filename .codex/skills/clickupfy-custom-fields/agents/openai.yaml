@@ -1,0 +1,4 @@
+interface:
+  display_name: "Campos personalizados do ClickUp"
+  short_description: "Consulte e atualize campos de tarefas com o ClickUpfy"
+  default_prompt: "Use $clickupfy-custom-fields para localizar o campo da tarefa e conferir o valor solicitado."

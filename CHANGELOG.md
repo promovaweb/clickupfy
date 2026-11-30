@@ -4,6 +4,12 @@ Todas as mudanças relevantes do ClickUpfy são registradas neste arquivo. O
 projeto segue versionamento semântico; o fluxo de publicação está em
 `docs/release.md`.
 
+## [1.2.0](https://github.com/promovaweb/clickupfy/compare/v1.1.6...v1.2.0) (2026-11-29)
+
+- A skill `clickupfy-custom-fields` orienta a consulta, o preenchimento e a remoção de valores de campos personalizados em tarefas pelo CLI e pelo MCP.
+- O manual 2.1.0 traz um exemplo de preenchimento de dropdown com releitura da tarefa.
+- O mapa em `api/mapa-2026-11-29.csv` relaciona as 173 operações públicas do ClickUp aos comandos e às tools MCP do catálogo.
+
 ## [1.1.6] - 2026-11-22
 
 - Atualiza a identidade visual do projeto e sua apresentação no README.

@@ -10,12 +10,13 @@
 
 ## O catálogo incluído
 
-O binário distribui cinco skills:
+O binário inclui as seguintes skills.
 
 | Skill | Responsabilidade |
 | --- | --- |
 | `clickupfy-setup` | Configuração de perfil, skills e MCP do projeto. |
 | `clickupfy-dev` | Consulta e atualização do trabalho diário de software. |
+| `clickupfy-custom-fields` | Descoberta de campos e opções, preenchimento e remoção de valores em tarefas. |
 | `clickup-issue-create` | Criação de tarefa, subtarefas e checklists sem executar a implementação. |
 | `clickup-issue-implement` | Execução acompanhada por plano, comentários, tempo, testes e status. |
 | `clickupfy-release` | Preparação e acompanhamento de versões e artefatos. |
@@ -32,7 +33,17 @@ clickupfy agent skill show clickupfy-dev
 
 `list` apresenta o catálogo com nome e descrição. `show` imprime a fonte
 embutida da skill, útil para revisar permissões e fluxo antes da instalação. As
-cinco skills são mantidas em português do Brasil.
+skills são mantidas em português do Brasil.
+
+## Preencha um campo da tarefa
+
+Peça ao agente, por exemplo, “Na tarefa de revisão, mude o campo *Canal* para *Blog*”. A skill `clickupfy-custom-fields` lê a tarefa, identifica a List e busca a opção *Blog* pelo ID cadastrado no campo. Depois de gravar, o agente relê a tarefa e informa o valor encontrado. Se houver dois campos *Canal* compatíveis, ele apresenta as opções para você escolher.
+
+Para consultar apenas o valor atual, peça “Qual é o canal desta tarefa?”. Para limpar o valor, indique o campo e a tarefa. Você pode ler o procedimento completo no terminal.
+
+```bash
+clickupfy agent skill show clickupfy-custom-fields
+```
 
 ## Configure o projeto
 

@@ -12,6 +12,7 @@ import { AppError, error } from "../app/errors.ts";
 import { ExitCode } from "../app/exit-codes.ts";
 import setupSkill from "../../.codex/skills/clickupfy-setup/SKILL.md" with { type: "text" };
 import devSkill from "../../.codex/skills/clickupfy-dev/SKILL.md" with { type: "text" };
+import customFieldsSkill from "../../.codex/skills/clickupfy-custom-fields/SKILL.md" with { type: "text" };
 import issueCreateSkill from "../../.codex/skills/clickup-issue-create/SKILL.md" with { type: "text" };
 import issueImplementSkill from "../../.codex/skills/clickup-issue-implement/SKILL.md" with { type: "text" };
 import releaseSkill from "../../.codex/skills/clickupfy-release/SKILL.md" with { type: "text" };
@@ -22,6 +23,7 @@ export const SKILLS_SOURCE = "promovaweb/clickupfy";
 const EMBEDDED = {
   "clickupfy-setup": setupSkill,
   "clickupfy-dev": devSkill,
+  "clickupfy-custom-fields": customFieldsSkill,
   "clickup-issue-create": issueCreateSkill,
   "clickup-issue-implement": issueImplementSkill,
   "clickupfy-release": releaseSkill,

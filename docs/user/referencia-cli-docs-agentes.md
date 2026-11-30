@@ -334,7 +334,7 @@ movimentação na árvore.
 ### `clickupfy agent skill list`
 
 Lista as skills embutidas no binário: `clickupfy-setup`, `clickupfy-dev`,
-`clickup-issue-create`, `clickup-issue-implement` e `clickupfy-release`. O comando
+`clickupfy-custom-fields`, `clickup-issue-create`, `clickup-issue-implement` e `clickupfy-release`. O comando
 não instala nada e não precisa de perfil configurado. Com `--json`, `data` traz
 `{ skills: [] }` com `name` e `description`.
 
@@ -368,7 +368,7 @@ português do Brasil.
 ### `clickupfy agent skill show <skill>`
 
 Imprime o `SKILL.md` de uma skill embutida. Use o comando para revisar instruções
-e permissões antes da instalação. O argumento precisa ser um dos cinco nomes do
+e permissões antes da instalação. O argumento precisa ser um dos nomes do
 catálogo. Com `--json`, `data` traz `{ name, content }`.
 
 Exemplos:
