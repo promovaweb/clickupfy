@@ -34,6 +34,26 @@ Toda alteração publicada sai com versão, changelog, tag e GitHub Release.
 
 Uma tag publicada nunca é movida. Correção posterior recebe nova versão.
 
+## Sincronização do catálogo da API
+
+O workflow `.github/workflows/api-drift.yml` compara toda segunda-feira às
+09:00 UTC as cópias em `api/v2.json` e `api/v3.json` com as especificações
+OpenAPI publicadas pelo ClickUp (também executável localmente com
+`bun run api:drift`). Quando surgem operações novas, removidas, renomeadas
+ou alteradas, ele abre ou atualiza a issue `ClickUp API drift` (label
+`api-drift`).
+
+Para fechar o drift em uma nova release (fluxo da spec 0014):
+
+1. Baixe as especificações e regenere o catálogo com
+   `bun run scripts/generate-api.ts --fetch`, preservando os nomes existentes
+   de commands e tools MCP.
+2. Atualize o arquivo `api/mapa-AAAA-MM-DD.csv`, `docs/opencli.json` (se o
+   registry mudar) e a documentação que cita contagens ou operações afetadas.
+3. Confirme `bun run api:drift` sem drift e `bun run validate` verde.
+4. Publique a release seguindo os passos acima; na execução seguinte do
+   workflow, a issue `api-drift` será comentada e fechada automaticamente.
+
 ## Build local
 
 O OpenTUI carrega um pacote nativo por plataforma. `bun run build` marca

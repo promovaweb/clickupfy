@@ -1,0 +1,77 @@
+name: ClickUp API drift
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * 1"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verificar:
+    name: Verificar drift da API
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+
+      - name: Configurar Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+
+      - name: Comparar especificações OpenAPI
+        id: drift
+        run: |
+          set +e
+          bun run api:drift -- --output drift-report.md
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ] && [ "$status" -ne 1 ]; then
+            echo "Falha ao baixar ou interpretar as especificações do ClickUp (exit $status)." >&2
+            exit "$status"
+          fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Atualizar issue de drift
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRIFT_STATUS: ${{ steps.drift.outputs.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          issue_number="$(gh issue list --label api-drift --state open --limit 1 --json number --jq '.[0].number // empty')"
+
+          if [ "$DRIFT_STATUS" -eq 1 ]; then
+            gh label create api-drift \
+              --description "Diferenças detectadas na especificação OpenAPI do ClickUp" \
+              --color "d93f0b" 2>/dev/null || true
+
+            {
+              echo "Foram detectadas diferenças entre as especificações OpenAPI publicadas pelo ClickUp e as cópias locais em \`api/\`."
+              echo ""
+              echo "- Execução do workflow: ${RUN_URL}"
+              echo "- Como atualizar: rode \`bun run scripts/generate-api.ts --fetch\`, regenere o catálogo preservando os nomes existentes, atualize o mapa em \`api/\`, revise a documentação e publique uma nova release (fluxo da spec 0014 e de \`docs/release.md\`)."
+              echo ""
+              echo "---"
+              echo ""
+              cat drift-report.md
+            } > issue-body.md
+
+            if [ -n "$issue_number" ]; then
+              gh issue edit "$issue_number" --body-file issue-body.md
+            else
+              gh issue create \
+                --title "ClickUp API drift" \
+                --label "api-drift" \
+                --body-file issue-body.md
+            fi
+          elif [ -n "$issue_number" ]; then
+            gh issue close "$issue_number" \
+              --comment "Nenhum drift detectado na verificação mais recente. Execução: ${RUN_URL}"
+          fi

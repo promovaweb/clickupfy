@@ -124,6 +124,7 @@ Outros comandos úteis:
 ```bash
 bun test tests/tasks.test.ts                 # um arquivo de teste
 bun run api:generate                         # regenera o catálogo da API a partir de api/
+bun run api:drift                            # compara api/ com as OpenAPI publicadas pelo ClickUp
 bun run npm:readme                           # gera npm/README.md a partir do README.md
 bash .ebook/build-ebook.sh                   # gera o ebook a partir de docs/user
 bun install --frozen-lockfile --os="*" --cpu="*" --libc="*"
@@ -132,6 +133,33 @@ bun run build:all                            # binários de todas as plataformas
 
 O CI roda `bun run validate` em pull request e em push para `main`
 (`.github/workflows/ci.yml`).
+
+## Monitor de drift da API
+
+O script `bun run api:drift` (`scripts/check-api-drift.ts`) baixa em memória
+as especificações OpenAPI v2 e v3 publicadas pelo ClickUp (mesmas URLs de
+`scripts/generate-api.ts`, compartilhadas em `scripts/api-sources.ts`), sem
+modificar `api/`, e compara com `api/v2.json` e `api/v3.json`.
+
+- Saída em Markdown no stdout por padrão, JSON com `--json` e cópia em
+  arquivo com `--output <arquivo>`.
+- Exit codes: `0` sem drift, `1` com drift estrutural e `2` em falha de
+  download, parse ou argumento. Mudanças apenas de texto (`summary`,
+  `description`, `examples`) ou `responses` aparecem no relatório e só
+  contam como drift com `--strict`.
+- O `bun run validate` não chama `api:drift` porque o script acessa a rede.
+
+O workflow `.github/workflows/api-drift.yml` roda toda segunda-feira às
+09:00 UTC e por `workflow_dispatch`. Quando há drift, ele abre ou atualiza a
+issue `ClickUp API drift` com a label `api-drift`; quando o catálogo volta a
+ficar alinhado, comenta na issue aberta e a fecha. Falhas de rede encerram o
+job com erro sem mexer nas issues.
+
+Para atualizar o catálogo quando a issue abrir, siga o fluxo da spec 0014:
+rode `bun run scripts/generate-api.ts --fetch`, regenere `src/api/catalog.json`
+preservando os nomes de CLI e tools MCP já publicados, atualize o mapa em
+`api/`, ajuste a documentação e publique uma nova release conforme
+[docs/release.md](docs/release.md).
 
 ## Documentação
 

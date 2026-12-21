@@ -4,6 +4,11 @@ Todas as mudanças relevantes do ClickUpfy são registradas neste arquivo. O
 projeto segue versionamento semântico; o fluxo de publicação está em
 `docs/release.md`.
 
+## [1.4.1](https://github.com/promovaweb/clickupfy/compare/v1.4.0...v1.4.1) (2026-12-21)
+
+- Monitoramento da API do ClickUp (spec 0015): `bun run api:drift` compara a OpenAPI publicada da v2 e da v3 com as cópias em `api/` e lista operações novas, removidas, renomeadas e alteradas, em Markdown ou `--json`. O workflow `api-drift` roda toda segunda às 09:00 UTC e abre ou atualiza a issue `ClickUp API drift` quando a API muda, e fecha essa issue quando tudo volta a bater.
+- As URLs das especificações ficam em `scripts/api-sources.ts`, compartilhadas pelo gerador do catálogo e pelo monitor.
+
 ## [1.4.0](https://github.com/promovaweb/clickupfy/compare/v1.3.0...v1.4.0) (2026-12-21)
 
 ### Mudança de contrato vinda do ClickUp

@@ -228,6 +228,7 @@ ClickUp localmente: só settings, perfis e credenciais.
 | 0012 | Distribuição, documentação e merge | done |
 | [0013](specs/0013-coding-agent-compatibility.md) | Coding agent compatibility | done |
 | [0014](specs/0014-api-catalog-december-2026.md) | API catalog refresh (December 2026) | done |
+| [0015](specs/0015-api-drift-monitor.md) | ClickUp API drift monitor | done |
 
 ## Notes
 
@@ -270,3 +271,4 @@ ClickUp localmente: só settings, perfis e credenciais.
 
 - 2026-12-05: spec 0013 (Coding agent compatibility) closed. Antigravity MCP is opt-in and global; skills target codex, claude-code and antigravity-cli.
 - 2026-12-21: spec 0014 (API catalog refresh, December 2026) closed. The catalog grew from 173 to 211 operations (138 v2, 73 v3), preserving all existing CLI and MCP tool names.
+- 2026-12-21: spec 0015 (ClickUp API drift monitor) closed. Added `bun run api:drift` (`scripts/check-api-drift.ts`) and weekly GitHub Actions workflow `.github/workflows/api-drift.yml` to detect and track upstream OpenAPI changes.

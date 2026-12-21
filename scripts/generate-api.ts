@@ -17,16 +17,14 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { API_SOURCES, HTTP_METHODS } from "./api-sources.ts";
 
 const root = resolve(import.meta.dir, "..");
 const check = process.argv.includes("--check");
 const fetchSpecs = process.argv.includes("--fetch");
 
-const SOURCES = {
-  v2: "https://developer.clickup.com/openapi/clickup-api-v2-reference.json",
-  v3: "https://developer.clickup.com/openapi/ClickUp_PUBLIC_API_V3.yaml",
-} as const;
-const METHODS = ["get", "post", "put", "patch", "delete", "head", "options"];
+const SOURCES = API_SOURCES;
+const METHODS = HTTP_METHODS;
 
 type Json = any;
 
