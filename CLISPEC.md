@@ -22,7 +22,7 @@ ClickUp localmente: só settings, perfis e credenciais.
 | pessoa desenvolvedora | CLI texto | consultar e atualizar tarefas, Sprints, Docs e o cronômetro sem sair do terminal |
 | pessoa desenvolvedora | TUI | ver de relance o perfil, o contexto (workspace, space, list) e o cronômetro em execução |
 | scripts e rotinas do Hub | CLI `--json` | criar tarefas, comentar, mudar status e registrar tempo com saída estável |
-| agentes (Claude Code, Codex, OpenCode) | MCP | operar tarefas, checklists, comentários, Sprints, Docs e tempo com as tools `clickupfy_*`, num contexto fixado por servidor |
+| agentes (Claude Code, Codex, Antigravity CLI, OpenCode) | MCP | operar tarefas, checklists, comentários, Sprints, Docs e tempo com as tools `clickupfy_*`, num contexto fixado por servidor |
 
 ## Out of scope
 
@@ -91,9 +91,9 @@ ClickUp localmente: só settings, perfis e credenciais.
 | `api list` (alias `ls`) | List the catalog operations with method, path, version, group and MCP tool. | `--group <group>`, `--read-only` | veja `docs/cli.md` | | `clickup.<perfil>.api_key` |
 | `api describe` | Show parameters, body formats and the input JSON Schema of an operation. | `<operation>` | veja `docs/cli.md` | 6 | `clickup.<perfil>.api_key` |
 | `api call` | Validate the input and send one request to a catalog operation. | `<operation>`, `--path <json>`, `--query <json>`, `--body <json>`, `--body-file <file>`, `--input <file>`, `--content-type <type>`, `--file <field=path>`, `--yes`, `--dry-run` | veja `docs/cli.md` | 3, 4, 5, 6, 130 | `clickup.<perfil>.api_key` |
-| `agent skill list` (alias `ls`) | List the skills embedded in the binary. | | veja `docs/cli.md` | | `clickup.<perfil>.api_key` |
+| `agent skill list` (alias `ls`) | List embedded skills with supported agent identifiers. | | `{ skills: [{ name, description, agents[] }] }` | 0 | |
 | `agent skill show` | Print the instructions (SKILL.md) of one skill. | `<skill>` | veja `docs/cli.md` | | `clickup.<perfil>.api_key` |
-| `agent skill install` | Install skills with the official manager (npx skills add). | `[skills]`, `--global`, `--force` | veja `docs/cli.md` | 6 | `clickup.<perfil>.api_key` |
+| `agent skill install` | Install skills for Claude Code, Codex and Antigravity CLI with npx skills add. | `[skills]`, `--global`, `--force` | veja `docs/cli.md` | 6 | `clickup.<perfil>.api_key` |
 | `agent install` (alias `init`) | Install the skills and add the pinned MCP server to .mcp.json and .codex/config.toml. | `--global`, `--workspace <id>`, `--space <id>`, `--folder <id>`, `--list <id>`, `--sprint-folder <id>`, `--force` | veja `docs/cli.md` | 3, 4, 6, 7 | `clickup.<perfil>.api_key` |
 | `upgrade` | Update ClickUpfy to the latest release or to a given version. | `[target]` | veja `docs/cli.md` | 5, 6, 7 | `clickup.<perfil>.api_key` |
 | `tui` | Open the terminal interface (Overview and About). Requires a TTY. | `--tab <tab>` | não se aplica | 8 | |
@@ -113,9 +113,9 @@ ClickUp localmente: só settings, perfis e credenciais.
 | `credentials rotate-key` | Re-encrypt the existing vault with a new master key and write master.key with mode 0600. | `--from-env` | `{ rotated }` | 4, 7, 130 | |
 | `mcp` | Start the MCP server (stdio) with tools, resources and prompts for agents. | `--list`, `--list-id <id>`, `--workspace <id>`, `--space <id>`, `--folder <id>`, `--sprint-folder <id>`, `--read-only` | catálogo com `--list` | 9 | |
 | `mcp serve` | Start the MCP server pinned to a project, as in ClickUpfy 0.9.0 client configs. | `--list <id>`, `--workspace <id>`, `--space <id>`, `--folder <id>`, `--sprint-folder <id>`, `--read-only`, `--describe` | catálogo com `--describe` | 9 | `clickup.<perfil>.api_key` |
-| `mcp setup` | Write a pinned MCP server entry to the project files of Claude Code, Codex, Gemini and OpenCode. | `--name <name>`, `--space <id>`, `--list <id>`, `--clients <clients>`, `--project <dir>`, `--read-only`, `--force`, `--non-interactive` | `{ name, account, workspace, space, list, args[], files[] }` | 3, 4, 5, 6, 7, 130 | `clickup.<perfil>.api_key` |
+| `mcp setup` | Configure project MCP files or explicitly select global Antigravity (agy) MCP configuration. | `--name <name>`, `--space <id>`, `--list <id>`, `--clients <clients>`, `--project <dir>`, `--read-only`, `--force`, `--non-interactive` | `{ name, account, workspace, space, list, args[], files[] }` | 3, 4, 5, 6, 7, 130 | `clickup.<perfil>.api_key` |
 | `skill` | Print the embedded documentation, whole or by topic. Same effect as --skill. | `[topic]` | `{ topic, markdown }` | | |
-| `doctor` | Check runtime, settings, vault, ClickUp profile, API key and project MCP files without changing files. | `--online` | veja `docs/cli.md` | 3 | |
+| `doctor` | Check runtime, vault, profile and agent binaries, MCP configuration and skills without changing files. | `--online` | veja `docs/cli.md` | 3 | |
 | `completion` | Print a registry-generated completion script for bash, zsh or fish. | `<shell>` | não se aplica | | |
 
 ### Global options
@@ -226,6 +226,7 @@ ClickUp localmente: só settings, perfis e credenciais.
 | 0010 | Integração com agentes e manutenção | done |
 | 0011 | Overview do ClickUp na TUI | done |
 | 0012 | Distribuição, documentação e merge | done |
+| [0013](specs/0013-coding-agent-compatibility.md) | Coding agent compatibility | done |
 
 ## Notes
 
@@ -265,3 +266,5 @@ ClickUp localmente: só settings, perfis e credenciais.
 - 2026-11-13: `legacy/` removido; a paridade com o 0.9.0 está nas specs
   0001 a 0011.
 - 2026-11-13: spec 0012 (Distribuição, documentação e merge) closed.
+
+- 2026-12-05: spec 0013 (Coding agent compatibility) closed. Antigravity MCP is opt-in and global; skills target codex, claude-code and antigravity-cli.

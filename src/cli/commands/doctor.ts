@@ -10,6 +10,7 @@
  * key validation in `GET /user` and the installed skills reported by
  * `npx skills list`, which may download the manager.
  */
+import { homedir } from "node:os";
 import { statSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { parse as parseToml } from "smol-toml";
@@ -37,6 +38,8 @@ export interface DoctorOptions {
   account?: string;
   /** Project directory with `.mcp.json` and `.codex/config.toml`. */
   cwd?: string;
+  /** User home for global client checks; injectable for tests. */
+  home?: string;
 }
 
 type Add = (name: string, status: DoctorCheck["status"], detail: string, path?: string) => void;
@@ -124,7 +127,7 @@ function checkProjectFile(add: Add, check: string, path: string, key: string, pa
   try {
     text = readFileSync(path, "utf8").replace(/^﻿/, "");
   } catch (e) {
-    if ((e as NodeJS.ErrnoException).code !== "ENOENT") add(check, "fail", "Cannot read file", path);
+    add(check, (e as NodeJS.ErrnoException).code === "ENOENT" ? "warn" : "fail", (e as NodeJS.ErrnoException).code === "ENOENT" ? "Not created" : "Cannot read file", path);
     return;
   }
   let config: unknown;
@@ -134,7 +137,16 @@ function checkProjectFile(add: Add, check: string, path: string, key: string, pa
     add(check, "fail", "Invalid file format", path);
     return;
   }
-  const servers = clickupfyServers((config as Record<string, unknown> | null)?.[key]);
+  if (!config || typeof config !== "object" || Array.isArray(config)) {
+    add(check, "fail", "Invalid file format", path);
+    return;
+  }
+  const rawServers = (config as Record<string, unknown>)[key];
+  if (rawServers !== undefined && (!rawServers || typeof rawServers !== "object" || Array.isArray(rawServers))) {
+    add(check, "fail", "Invalid file format", path);
+    return;
+  }
+  const servers = clickupfyServers(rawServers);
   if (servers.length === 0) {
     add(check, "warn", 'No clickupfy MCP server. Run "clickupfy mcp setup" or "clickupfy agent install".', path);
     return;
@@ -187,6 +199,23 @@ export function collectDoctorChecks(
   const cwd = options.cwd ?? process.cwd();
   checkProjectFile(add, "mcp-json", join(cwd, ".mcp.json"), "mcpServers", (t) => JSON.parse(t), state);
   checkProjectFile(add, "codex-config", join(cwd, ".codex", "config.toml"), "mcp_servers", (t) => parseToml(t), state);
+  const home = options.home ?? homedir();
+  checkProjectFile(add, "antigravity-config", join(home, ".gemini", "config", "mcp_config.json"), "mcpServers", (t) => JSON.parse(t), state);
+  for (const [agent, binary, projectDir, globalDir] of [
+    ["claude-code", "claude", ".claude/skills", ".claude/skills"],
+    ["codex", "codex", ".agents/skills", ".codex/skills"],
+    ["antigravity", "agy", ".agents/skills", ".gemini/antigravity-cli/skills"],
+  ] as const) {
+    const executable = Bun.which(binary);
+    add("agent-" + agent, executable ? "ok" : "warn", executable ?? binary + " not found in PATH");
+    for (const [scope, root] of [["project", join(cwd, projectDir)], ["global", join(home, globalDir)]] as const) {
+      const missing = SKILL_NAMES.filter((name) => {
+        try { return !statSync(join(root, name, "SKILL.md")).isFile(); }
+        catch { return true; }
+      });
+      add("skills-" + agent + "-" + scope, missing.length ? "warn" : "ok", missing.length ? "Missing: " + missing.join(", ") : "All ClickUpfy skill files present; session loading not checked", root);
+    }
+  }
   add("binary", "ok", `${manifest.bin} ${manifest.version}`);
   add("platform", "ok", `${process.platform}-${process.arch}`);
   return { checks, ok: checks.every((check) => check.status !== "fail") };
@@ -254,7 +283,7 @@ export async function collectOnlineChecks(options: DoctorOptions = {}): Promise<
 
 export const doctorCommand: Command = {
   name: "doctor",
-  description: "Check runtime, settings, vault, ClickUp profile, API key and project MCP files without changing files.",
+  description: "Check runtime, vault, ClickUp profile and Claude Code, Codex and Antigravity binaries, MCP files and skills without changing files.",
   options: [
     { name: "--online", description: "Also validate the API key in GET /user and the installed skills with npx skills list." },
   ],

@@ -10,8 +10,8 @@
  * newer starter kit than the one the project came from (`termfy.starterKit`
  * in package.json, recorded by scripts/init.ts).
  */
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, lstatSync, readdirSync, readFileSync, readlinkSync, realpathSync } from "node:fs";
+import { isAbsolute, join } from "node:path";
 
 const expected = [
   "termfy", "termfy-init", "termfy-brand", "termfy-clispec", "termfy-spec", "termfy-api-import", "termfy-config", "termfy-api", "termfy-database",
@@ -55,6 +55,22 @@ const recorded = Object.keys(lock.skills ?? {}).filter((name) => name.startsWith
 for (const name of new Set([...installed, ...recorded])) {
   if (!expected.includes(name)) errors.push(`${name} is no longer a Termfy skill; remove .agents/skills/${name}, .claude/skills/${name} and its skills-lock.json entry`);
 }
+
+// User-facing skills keep one canonical source and two discoverable aliases.
+for (const name of readdirSync(".codex/skills")) {
+  const canonical = realpathSync(join(".codex/skills", name));
+  for (const root of [".agents/skills", ".claude/skills"]) {
+    const path = join(root, name);
+    try {
+      if (!lstatSync(path).isSymbolicLink() || isAbsolute(readlinkSync(path)) || realpathSync(path) !== canonical) {
+        errors.push(path + " must be a relative symlink to .codex/skills/" + name);
+      }
+    } catch { errors.push(path + " missing or broken"); }
+  }
+}
+const instructions = readFileSync("AGENTS.md");
+if (!instructions.equals(readFileSync("CLAUDE.md"))) errors.push("AGENTS.md and CLAUDE.md must be identical");
+if (instructions.length >= 24_000) errors.push("Agent instructions must be smaller than 24000 bytes");
 
 for (const w of warnings) console.warn(`! ${w}`);
 if (errors.length) {

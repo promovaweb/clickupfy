@@ -136,6 +136,9 @@ plataforma. Em seguida verifica os perfis e os arquivos MCP do projeto atual.
 | `api-key` | A API key do perfil está no cofre, sem mostrar o valor. |
 | `legacy-config` | O config do ClickUpfy 0.9.0 ainda existe e guarda API keys em texto puro. |
 | `mcp-json`, `codex-config` | Servidores `clickupfy` no `.mcp.json` e no `.codex/config.toml` do diretório atual. |
+| `antigravity-config` | Servidores `clickupfy` no `~/.gemini/config/mcp_config.json` (global do Antigravity CLI). |
+| `agent-claude-code`, `agent-codex`, `agent-antigravity` | Presença dos binários `claude`, `codex` e `agy` no `PATH`; ausência gera `warn`. |
+| `skills-<agente>-project`, `skills-<agente>-global` | Arquivos `SKILL.md` das skills do ClickUpfy nas pastas de projeto e globais de cada agente; ausência gera `warn` e a presença não confirma o carregamento pela sessão. |
 
 Cada linha usa `✓`, `!` ou `✗`. Em JSON, `data` traz `{ checks, ok }`. Cada
 check tem `name`, `status` (`ok`, `warn` ou `fail`), `detail` e, quando se

@@ -4,6 +4,14 @@ Todas as mudanças relevantes do ClickUpfy são registradas neste arquivo. O
 projeto segue versionamento semântico; o fluxo de publicação está em
 `docs/release.md`.
 
+## [1.3.0](https://github.com/promovaweb/clickupfy/compare/v1.2.0...v1.3.0) (2026-12-21)
+
+- `mcp setup --clients antigravity` (alias `agy`) grava o servidor MCP nomeado no arquivo global do Antigravity CLI, `~/.gemini/config/mcp_config.json`, sem chave de API, preservando as entradas existentes e exigindo `--force` para substituir um nome.
+- `agent skill install` instala as skills para Claude Code, Codex e Antigravity CLI e confere o registro nos três; `agent skill list` informa os agentes suportados por skill no campo `agents`.
+- `doctor` verifica, sem rede e sem gravar, os binários `claude`, `codex` e `agy`, o MCP do Antigravity e os arquivos das skills no projeto e no global; arquivo MCP malformado falha.
+- As skills do projeto ficam em `.codex/skills/`, com links relativos em `.agents/skills/` e `.claude/skills/`, conferidos por `skills:check` junto com `AGENTS.md` e `CLAUDE.md` abaixo de 24.000 bytes.
+- O manual 2.2.0 documenta o uso com os três agentes.
+
 ## [1.2.0](https://github.com/promovaweb/clickupfy/compare/v1.1.6...v1.2.0) (2026-11-29)
 
 - A skill `clickupfy-custom-fields` orienta a consulta, o preenchimento e a remoção de valores de campos personalizados em tarefas pelo CLI e pelo MCP.

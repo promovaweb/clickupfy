@@ -17,6 +17,12 @@ import issueCreateSkill from "../../.codex/skills/clickup-issue-create/SKILL.md"
 import issueImplementSkill from "../../.codex/skills/clickup-issue-implement/SKILL.md" with { type: "text" };
 import releaseSkill from "../../.codex/skills/clickupfy-release/SKILL.md" with { type: "text" };
 
+/** Official manager identifiers for supported coding agents. */
+export const SKILL_AGENTS = ["codex", "claude-code", "antigravity-cli"] as const;
+
+// skills list uses display names in current releases and identifiers in older ones.
+const AGENT_LABELS = { codex: "Codex", "claude-code": "Claude Code", "antigravity-cli": "Antigravity CLI" } as const;
+
 /** Source repository given to `npx skills add`. */
 export const SKILLS_SOURCE = "promovaweb/clickupfy";
 
@@ -102,18 +108,18 @@ export async function listManagedSkills(options: { global?: boolean; names?: rea
 
 /**
  * Installs skills with `npx skills add promovaweb/clickupfy --yes --copy
- * --agent codex --skill <name>...` and confirms each one with `skills list`.
+ * --agent codex --agent claude-code --agent antigravity-cli --skill <name>...` and confirms each one with `skills list`.
  * Returns the installed paths. A skill missing after the install raises
  * GENERIC_ERROR (1).
  */
 export async function installSkills(options: { names?: readonly SkillName[]; global?: boolean; cwd?: string } = {}): Promise<ManagedSkill[]> {
   const names = options.names?.length ? [...options.names] : [...SKILL_NAMES];
   await runSkillsCli(
-    ["add", SKILLS_SOURCE, "--yes", "--copy", "--agent", "codex", ...names.flatMap((n) => ["--skill", n]), ...(options.global ? ["--global"] : [])],
+    ["add", SKILLS_SOURCE, "--yes", "--copy", ...SKILL_AGENTS.flatMap((agent) => ["--agent", agent]), ...names.flatMap((n) => ["--skill", n]), ...(options.global ? ["--global"] : [])],
     options.cwd,
   );
   const installed = await listManagedSkills({ names, ...(options.global ? { global: true } : {}), ...(options.cwd ? { cwd: options.cwd } : {}) });
-  const missing = names.filter((n) => !installed.some((s) => s.name === n));
+  const missing = names.filter((n) => !SKILL_AGENTS.every((agent) => installed.some((s) => s.name === n && s.agents.some((name) => name === agent || name === AGENT_LABELS[agent]))));
   if (missing.length) throw new AppError(ExitCode.GENERIC_ERROR, `"skills add" finished without registering: ${missing.join(", ")}.`, { missing });
   return installed;
 }

@@ -65,7 +65,7 @@ As skills entram em `.agents/skills/` e o gerenciador registra a origem em
 `skills-lock.json`. Esse modo mantém a configuração próxima ao projeto e
 permite versionar as instruções.
 
-Para instalar no catálogo global do usuário, em `~/.codex/skills/`:
+Para instalar nos catálogos globais dos três agentes:
 
 ```bash
 clickupfy agent skill install --global
@@ -155,3 +155,18 @@ clickupfy skill cli
 
 Agora veja como essas skills acessam o ClickUp pelo
 [servidor MCP](mcp.md).
+
+## Claude Code, Codex e Antigravity CLI
+
+`agent skill install` seleciona `codex`, `claude-code` e `antigravity-cli`
+no gerenciador `skills`; `agent skill list --json` informa esses nomes em
+`skills[].agents`. O gerenciador usa `.agents/skills/` no projeto para
+Codex e agy e `.claude/skills/` para Claude Code. Com `--global`, os
+destinos são `~/.codex/skills/`, `~/.claude/skills/` e
+`~/.gemini/antigravity-cli/skills/`. O cadastro global do agy também usa
+`~/.gemini/config/skills.json`; confirme na sessão se o catálogo global
+foi carregado. O ClickUpfy não altera esse cadastro diretamente.
+
+Neste repositório, a fonte fica em `.codex/skills/`, com links em
+`.agents/skills/` e `.claude/skills/`. `AGENTS.md` e `CLAUDE.md` são
+idênticos e ficam abaixo de 24.000 bytes.

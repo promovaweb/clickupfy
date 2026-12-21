@@ -336,7 +336,7 @@ movimentação na árvore.
 Lista as skills embutidas no binário: `clickupfy-setup`, `clickupfy-dev`,
 `clickupfy-custom-fields`, `clickup-issue-create`, `clickup-issue-implement` e `clickupfy-release`. O comando
 não instala nada e não precisa de perfil configurado. Com `--json`, `data` traz
-`{ skills: [] }` com `name` e `description`.
+`{ skills: [] }` com `name`, `description` e `agents`.
 
 Exemplos:
 
@@ -405,7 +405,7 @@ posicionais escolhidas, chamando `npx skills add promovaweb/clickupfy`. Sem
 atualiza o `skills-lock.json`. `--global` instala no catálogo do usuário.
 
 O comando roda `npx --yes skills add promovaweb/clickupfy --yes --copy --agent
-codex --skill <nome>...` e confere o resultado com `npx skills list --json`.
+codex --agent claude-code --agent antigravity-cli --skill <nome>...` e confere o resultado com `npx skills list --json`.
 `--force` existe apenas por compatibilidade com o 0.9.0, porque o comando
 permite reinstalar sem essa opção.
 
@@ -550,7 +550,7 @@ ao perfil escolhido; cadastre o perfil antes com `clickupfy setup`.
 | `--account` | texto | Perguntado; obrigatório sem interação; perfil já cadastrado. |
 | `--space` | ID | Perguntado; obrigatório sem interação; pertence ao workspace do perfil. |
 | `--list` | ID | Perguntado; obrigatório sem interação; pertence ao espaço escolhido. |
-| `--clients` | CSV | Os quatro clientes por padrão: `claude-code`, `codex`, `gemini`, `opencode`. |
+| `--clients` | CSV | Aceita também `antigravity` ou `agy`, global e explícito. Os quatro clientes por padrão: `claude-code`, `codex`, `gemini`, `opencode`. |
 | `--project` | caminho | Diretório atual. |
 | `--read-only` | booleano | Desativado; quando presente, expõe somente ferramentas de leitura. |
 | `--force` | booleano | Desativado; substitui uma entrada com o mesmo nome. |
@@ -560,6 +560,7 @@ ao perfil escolhido; cadastre o perfil antes com `clickupfy setup`.
 | --- | --- | --- |
 | Claude Code | `.mcp.json` | `mcpServers` |
 | Codex | `.codex/config.toml` | `mcp_servers` |
+| Antigravity CLI (`antigravity` ou `agy`) | `~/.gemini/config/mcp_config.json` (global, seleção explícita) | `mcpServers` |
 | Gemini CLI | `.gemini/settings.json` | `mcpServers` |
 | OpenCode | `opencode.json`, ou `opencode.jsonc` quando existir | `mcp` |
 
@@ -609,3 +610,21 @@ Formatos conferidos nas documentações oficiais de
 [Codex](https://developers.openai.com/codex/mcp),
 [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) e
 [OpenCode](https://opencode.ai/docs/mcp-servers/).
+
+## Antigravity CLI (agy)
+
+O cliente `antigravity` (sinônimo `agy`) exige seleção explícita. Ele grava
+`~/.gemini/config/mcp_config.json`, na chave `mcpServers`, com `command`,
+`args` e `disabled: false`. Esse arquivo é global e vale para todas as
+sessões. `--project` não muda seu destino. Use um nome por projeto;
+um nome existente exige `--force`. Nenhuma API key entra no arquivo.
+
+```bash
+clickupfy mcp setup --name meu-projeto --account trabalho --space 10 --list 30 --clients antigravity --non-interactive
+```
+
+Sem `--clients`, continuam os quatro clientes de projeto: `claude-code`,
+`codex`, `gemini` e `opencode`. O `agent install` mantém os MCPs locais
+do Claude Code e do Codex; para o agy, execute o setup explícito acima.
+Reinicie o cliente depois de configurar. No Codex, o projeto precisa ser
+confiável para carregar `.codex/config.toml`.

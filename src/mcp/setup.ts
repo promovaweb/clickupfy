@@ -7,6 +7,7 @@
  *
  * - claude-code: `.mcp.json`, key `mcpServers`;
  * - codex: `.codex/config.toml`, key `mcp_servers`;
+ * - antigravity (explicit only): `~/.gemini/config/mcp_config.json`, key `mcpServers`;
  * - gemini: `.gemini/settings.json`, key `mcpServers`;
  * - opencode: `opencode.json` (or an existing `opencode.jsonc`), key `mcp`.
  *
@@ -15,6 +16,7 @@
  * Only profile ids go to the files, never API keys.
  */
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { applyEdits, modify, parse as parseJsonc, type ParseError } from "jsonc-parser";
 import { parse as parseToml, stringify as stringifyToml } from "smol-toml";
@@ -26,11 +28,12 @@ import { listFolders, listLists, listSpaces } from "../clickup/hierarchy.ts";
 import { exists } from "../config/paths.ts";
 
 /** Supported MCP clients. */
-export const MCP_CLIENTS = ["claude-code", "codex", "gemini", "opencode"] as const;
+export const MCP_CLIENTS = ["claude-code", "codex", "gemini", "opencode", "antigravity"] as const;
 export type McpClient = (typeof MCP_CLIENTS)[number];
 
 const TARGETS: Record<McpClient, [string, string]> = {
   "claude-code": [".mcp.json", "mcpServers"],
+  antigravity: [".gemini/config/mcp_config.json", "mcpServers"],
   codex: [".codex/config.toml", "mcp_servers"],
   gemini: [".gemini/settings.json", "mcpServers"],
   opencode: ["opencode.json", "mcp"],
@@ -44,6 +47,7 @@ export interface McpSetupOptions {
   list?: string;
   clients?: string;
   project?: string;
+  home?: string;
   readOnly?: boolean;
   force?: boolean;
   interactive: boolean;
@@ -84,6 +88,7 @@ function asObject(value: unknown, path: string): Record<string, unknown> {
 /** Prepares and writes the entry to each client file. Returns the paths written. */
 export function writeClientEntries(options: {
   project: string;
+  home?: string;
   name: string;
   clients: readonly McpClient[];
   args: string[];
@@ -92,7 +97,7 @@ export function writeClientEntries(options: {
   const prepared: Array<{ path: string; text: string }> = [];
   for (const client of options.clients) {
     const [relative, key] = TARGETS[client];
-    let path = resolve(options.project, relative);
+    let path = resolve(client === "antigravity" ? options.home ?? homedir() : options.project, relative);
     if (client === "opencode" && exists(join(options.project, "opencode.jsonc"))) path = resolve(options.project, "opencode.jsonc");
 
     let original = "{}\n";
@@ -126,7 +131,7 @@ export function writeClientEntries(options: {
     const entry =
       client === "opencode"
         ? { type: "local", command: [manifest.bin, ...options.args], enabled: true }
-        : { command: manifest.bin, args: options.args };
+        : { command: manifest.bin, args: options.args, ...(client === "antigravity" ? { disabled: false } : {}) };
     config[key] = { ...servers, [options.name]: entry };
     const text =
       client === "codex"
@@ -156,7 +161,7 @@ export async function runMcpSetup(options: McpSetupOptions) {
   if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(name)) {
     throw error.usage("Pass --name with letters, digits, hyphen or underscore, starting with a letter or digit.");
   }
-  const clients = (options.clients ?? MCP_CLIENTS.join(",")).split(",").map((c) => c.trim()).filter(Boolean);
+  const clients = (options.clients ?? MCP_CLIENTS.filter((c) => c !== "antigravity").join(",")).split(",").map((c) => c.trim() === "agy" ? "antigravity" : c.trim()).filter(Boolean);
   const invalid = clients.filter((c) => !(MCP_CLIENTS as readonly string[]).includes(c));
   if (clients.length === 0 || invalid.length) throw error.usage(`Valid clients: ${MCP_CLIENTS.join(", ")}.`, { invalid });
 
@@ -195,6 +200,7 @@ export async function runMcpSetup(options: McpSetupOptions) {
   ];
   const files = writeClientEntries({
     project: options.project ?? process.cwd(),
+    ...(options.home ? { home: options.home } : {}),
     name,
     clients: [...new Set(clients)] as McpClient[],
     args,

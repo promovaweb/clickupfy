@@ -22,7 +22,7 @@ quando perfis, skills, MCP ou arquivos locais precisarem de revisão.
    ```
 
    O comando usa `npx skills add`, mantém `skills-lock.json` e instala somente
-   as skills do ClickUpfy.
+   as skills do ClickUpfy para `codex`, `claude-code` e `antigravity-cli`.
 4. Com os IDs confirmados de account, workspace, Space e List, inicialize o
    MCP do projeto:
 
@@ -31,14 +31,22 @@ quando perfis, skills, MCP ou arquivos locais precisarem de revisão.
    ```
 
    Para gravar uma entrada com nome próprio também no Gemini e no OpenCode,
-   use `clickupfy mcp setup`.
+   use `clickupfy mcp setup`. Para Antigravity CLI (`agy`), selecione
+   `--clients antigravity --name <nome-unico>`: o destino é global,
+   `~/.gemini/config/mcp_config.json`, mesmo com `--project`. Sem seleção
+   explícita, o setup mantém apenas os quatro clientes locais.
+   Não substitua uma entrada global de outro projeto; use `--force` somente
+   para atualizar a entrada solicitada.
 
 5. Execute `clickupfy doctor`, `clickupfy agent skill list` e `npx skills list`
    para conferir a configuração, a origem das skills e o servidor MCP.
 
 ## Regras
 
-- Preserve entradas existentes em `.mcp.json` e `.codex/config.toml`.
+- Preserve entradas existentes em `.mcp.json`, `.codex/config.toml` e
+  `~/.gemini/config/mcp_config.json`.
+- Com `--global`, confira se o agy carregou as skills; seu cadastro em
+  `~/.gemini/config/skills.json` não é alterado pelo ClickUpfy.
 - Use IDs reais confirmados pelo CLI. Não adivinhe workspace, Space, Folder ou
   List.
 - Repita o setup sem substituir perfis, credenciais ou configurações de outro

@@ -78,16 +78,16 @@ const serveCommand: Command = {
 
 const setupCommand: Command = {
   name: "setup",
-  description: "Write a pinned MCP server entry to the project files of Claude Code, Codex, Gemini and OpenCode.",
+  description: "Configure MCP for Claude Code, Codex, Gemini, OpenCode or Antigravity.",
   longDescription:
     "Picks a profile, a space and a list (asked on a terminal), then writes .mcp.json, .codex/config.toml, " +
-    ".gemini/settings.json and opencode.json without touching other entries. Only profile ids are written.",
+    ".gemini/settings.json and opencode.json without touching other entries. Only profile ids are written. Explicit --clients antigravity (alias agy) writes global ~/.gemini/config/mcp_config.json, shared by all sessions, regardless of --project.",
   options: [
     { name: "--name", argument: { name: "name" }, description: "Unique MCP server name in the project." },
     { name: "--space", argument: { name: "id" }, description: "Space of the profile's workspace." },
     { name: "--list", argument: { name: "id" }, description: "List inside the space (folderless or in a folder)." },
-    { name: "--clients", argument: { name: "clients" }, description: "Comma-separated: claude-code, codex, gemini, opencode. Default: all." },
-    { name: "--project", argument: { name: "dir" }, description: "Project directory. Default: the current directory." },
+    { name: "--clients", argument: { name: "clients" }, description: "Comma-separated: claude-code, codex, gemini, opencode, antigravity (alias agy). Default: the four project clients; Antigravity is opt-in and global." },
+    { name: "--project", argument: { name: "dir" }, description: "Project directory for local clients; does not affect Antigravity global configuration. Default: current directory." },
     { name: "--read-only", description: "Configure only read tools." },
     { name: "--force", description: "Replace an entry with the same name." },
     { name: "--non-interactive", description: "Never prompt; require --name, --account, --space and --list." },

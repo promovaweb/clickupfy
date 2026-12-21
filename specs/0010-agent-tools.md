@@ -11,7 +11,7 @@ Instalar as skills do ClickUpfy nos agentes, diagnosticar o setup e atualizar o 
 - `agent skill list` lista as skills embutidas no binário (nome e
   descrição); `agent skill show <skill>` imprime o `SKILL.md`.
 - `agent skill install [skills...]` roda `npx --yes skills add
-  promovaweb/clickupfy --yes --copy --agent codex --skill <nome>...` (mais
+  promovaweb/clickupfy --yes --copy --agent codex --agent claude-code --agent antigravity-cli --skill <nome>...` (mais
   `--global`) e confere o resultado com `npx skills list --json`.
 - `agent install` (alias `init`) instala todas as skills e grava o servidor
   `promovaweb-clickupfy` no `.mcp.json` e no `.codex/config.toml` do
@@ -74,6 +74,8 @@ Instalar as skills do ClickUpfy nos agentes, diagnosticar o setup e atualizar o 
   inválido (`tests/upgrade.test.ts`)
 
 ## Notes
+
+- 2026-12-05: spec 0013 targets codex, claude-code and antigravity-cli for skills, adds agents metadata to the embedded list and read-only diagnostics for all three. `agent install` retains its two project MCP files; global Antigravity MCP setup is explicit.
 
 - 2026-11-13: criada como draft na entrevista do CLISPEC; options detalhadas na `termfy-spec`.
 - 2026-11-13: entregues `agent` e `doctor`. O command `upgrade` fica com a

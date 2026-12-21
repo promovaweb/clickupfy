@@ -253,13 +253,13 @@ binário chama.
 
 | Command | Função | Options | data no `--json` |
 | --- | --- | --- | --- |
-| `agent skill list` (alias `ls`) | Skills embutidas no binário. | nenhuma | `{ skills[] }` com `name` e `description` |
+| `agent skill list` (alias `ls`) | Skills embutidas no binário. | nenhuma | `{ skills[] }` com `name`, `description` e `agents` |
 | `agent skill show <skill>` | Imprime o `SKILL.md` de uma skill. | nenhuma | `{ name, content }` |
 | `agent skill install [skills...]` | Instala as skills indicadas, ou todas, com `npx skills add`. | `--global`, `--force` | `{ skills[] }` como `skills list --json` informa |
 | `agent install` (alias `init`) | Instala todas as skills e grava o servidor `promovaweb-clickupfy` no `.mcp.json` e no `.codex/config.toml` do diretório atual. | `--space <id>` e `--list <id>` (obrigatórias), `--workspace <id>`, `--folder <id>`, `--sprint-folder <id>`, `--global`, `--force` | `{ account, name, args[], skills[], files[] }` |
 
 `agent skill install` roda `npx --yes skills add promovaweb/clickupfy --yes
---copy --agent codex --skill <nome>...` (mais `--global`) e confere o
+--copy --agent codex --agent claude-code --agent antigravity-cli --skill <nome>...` (mais `--global`) e confere o
 resultado com `npx skills list --json`; `--force` existe só por
 compatibilidade. `agent install` usa o perfil de `--account` (ou o ativo),
 substitui a entrada `promovaweb-clickupfy` e preserva as demais, com
@@ -300,7 +300,7 @@ o ClickUp ou os perfis locais não são registradas.
 
 `mcp setup` escolhe perfil, space e list (perguntando no terminal, ou por
 `--account`, `--space` e `--list`), aceita `--name`, `--clients`
-(`claude-code`, `codex`, `gemini`, `opencode`), `--project`,
+(`claude-code`, `codex`, `gemini`, `opencode`, `antigravity` ou `agy`), `--project`,
 `--read-only`, `--force` e `--non-interactive`, preserva as outras
 entradas e grava só o id do perfil, nunca a API key. Uma entrada com o mesmo
 nome exige `--force`; fora de TTY, sem as flags, sai com 2. O `--json`
@@ -354,7 +354,10 @@ As verificações do ClickUp também rodam sem rede:
 | `profile` | O perfil resolvido por `--account`, `PROMOVAWEB_CLICKUPFY_ACCOUNT` ou o perfil ativo; sem perfil gera `warn` apontando `{{bin}} setup`, perfil inexistente gera `fail`. |
 | `api-key` | A API key do perfil está no cofre como `clickup.<perfil>.api_key`, sem mostrar o valor. |
 | `legacy-config` | O config do ClickUpfy 0.9.0 (`PROMOVAWEB_CLICKUPFY_CONFIG` ou `~/clickupfy/config.json`) ainda existe; gera `warn`, porque guarda API keys em texto puro. |
-| `mcp-json`, `codex-config` | Servidores `clickupfy` no `.mcp.json` e no `.codex/config.toml` do diretório atual: args com `mcp` e `--list` e perfil existente. Arquivo ausente não gera check; sem servidor gera `warn`; formato inválido ou entrada errada gera `fail`. |
+| `mcp-json`, `codex-config` | Servidores `clickupfy` no `.mcp.json` e no `.codex/config.toml` do diretório atual: args com `mcp` e `--list` e perfil existente. Arquivo ausente gera `warn`; sem servidor gera `warn`; formato inválido ou entrada errada gera `fail`. |
+| `antigravity-config` | Servidores `clickupfy` no `~/.gemini/config/mcp_config.json` (global do Antigravity CLI). Arquivo ausente ou sem servidor gera `warn`; formato inválido ou entrada errada gera `fail`. |
+| `agent-claude-code`, `agent-codex`, `agent-antigravity` | Presença dos binários `claude`, `codex` e `agy` no `PATH`; ausência gera `warn`. |
+| `skills-<agente>-project`, `skills-<agente>-global` | Arquivos `SKILL.md` das skills do ClickUpfy nas pastas de projeto e globais de cada agente; ausência gera `warn`. A presença dos arquivos não confirma o carregamento pela sessão do agente. |
 
 Com `--online`, o doctor também valida a API key em `GET /user`
 (`clickup-api`) e lê as skills instaladas com `npx skills list --json`
@@ -378,3 +381,42 @@ eval "$({{bin}} completion zsh)"
 `{{bin}} --skill reference` retorna somente a referência gerada, com
 commands, arguments, options e exit codes. `skill reference` tem o mesmo
 resultado, sem os capítulos da documentação.
+
+## Antigravity CLI (agy)
+
+O cliente `antigravity` (sinônimo `agy`) exige seleção explícita. Ele grava
+`~/.gemini/config/mcp_config.json`, na chave `mcpServers`, com `command`,
+`args` e `disabled: false`. Esse arquivo é global e vale para todas as
+sessões. `--project` não muda seu destino. Use um nome por projeto;
+um nome existente exige `--force`. Nenhuma API key entra no arquivo.
+
+```bash
+clickupfy mcp setup --name meu-projeto --account trabalho --space 10 --list 30 --clients antigravity --non-interactive
+```
+
+Sem `--clients`, continuam os quatro clientes de projeto: `claude-code`,
+`codex`, `gemini` e `opencode`. O `agent install` mantém os MCPs locais
+do Claude Code e do Codex; para o agy, execute o setup explícito acima.
+Reinicie o cliente depois de configurar. No Codex, o projeto precisa ser
+confiável para carregar `.codex/config.toml`.
+
+O `doctor` também relata `antigravity-config` para o MCP global,
+`agent-claude-code`, `agent-codex` e `agent-antigravity` para os binários,
+e `skills-<agente>-project` / `skills-<agente>-global` para os arquivos de
+skills. Ausência gera `warn`; MCP inválido gera `fail`. A presença de
+arquivos não confirma o carregamento pela sessão do agente.
+
+## Claude Code, Codex e Antigravity CLI
+
+`agent skill install` seleciona `codex`, `claude-code` e `antigravity-cli`
+no gerenciador `skills`; `agent skill list --json` informa esses nomes em
+`skills[].agents`. O gerenciador usa `.agents/skills/` no projeto para
+Codex e agy e `.claude/skills/` para Claude Code. Com `--global`, os
+destinos são `~/.codex/skills/`, `~/.claude/skills/` e
+`~/.gemini/antigravity-cli/skills/`. O cadastro global do agy também usa
+`~/.gemini/config/skills.json`; confirme na sessão se o catálogo global
+foi carregado. O ClickUpfy não altera esse cadastro diretamente.
+
+Neste repositório, a fonte fica em `.codex/skills/`, com links em
+`.agents/skills/` e `.claude/skills/`. `AGENTS.md` e `CLAUDE.md` são
+idênticos e ficam abaixo de 24.000 bytes.

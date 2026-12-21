@@ -200,7 +200,28 @@ precisam dizer isso na description e nunca devem ecoar segredos na resposta.
 
 A tool `doctor` usa a mesma coleta do command CLI sem `--online`: confere
 runtime, terminal, permissões da pasta, settings, origem da chave, leitura do
-cofre e as verificações do ClickUp (`accounts`, `profile`, `api-key`,
-`legacy-config`, `mcp-json`, `codex-config`), sem chamar a rede. Não grava
-arquivos e não retorna valores de credenciais. Cada check traz `name`,
-`status` (`ok`, `warn` ou `fail`), `detail` e, quando houver, `path`.
+cofre, as verificações do ClickUp (`accounts`, `profile`, `api-key`,
+`legacy-config`, `mcp-json`, `codex-config`, `antigravity-config`) e os
+binários e arquivos de skills dos agentes (`agent-claude-code`, `agent-codex`,
+`agent-antigravity`, `skills-<agente>-project`, `skills-<agente>-global`), sem
+chamar a rede. Não grava arquivos e não retorna valores de credenciais. Cada
+check traz `name`, `status` (`ok`, `warn` ou `fail`), `detail` e, quando
+houver, `path`.
+
+## Antigravity CLI (agy)
+
+O cliente `antigravity` (sinônimo `agy`) exige seleção explícita. Ele grava
+`~/.gemini/config/mcp_config.json`, na chave `mcpServers`, com `command`,
+`args` e `disabled: false`. Esse arquivo é global e vale para todas as
+sessões. `--project` não muda seu destino. Use um nome por projeto;
+um nome existente exige `--force`. Nenhuma API key entra no arquivo.
+
+```bash
+clickupfy mcp setup --name meu-projeto --account trabalho --space 10 --list 30 --clients antigravity --non-interactive
+```
+
+Sem `--clients`, continuam os quatro clientes de projeto: `claude-code`,
+`codex`, `gemini` e `opencode`. O `agent install` mantém os MCPs locais
+do Claude Code e do Codex; para o agy, execute o setup explícito acima.
+Reinicie o cliente depois de configurar. No Codex, o projeto precisa ser
+confiável para carregar `.codex/config.toml`.

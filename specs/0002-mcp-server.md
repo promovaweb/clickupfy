@@ -98,6 +98,8 @@ fora de TTY, sem as flags, sai com 2.
 
 ## Notes
 
+- 2026-12-05: spec 0013 adds explicit `antigravity`/`agy` setup in the global `~/.gemini/config/mcp_config.json`. The four project clients remain the default.
+
 - 2026-11-13: criada como draft na entrevista do CLISPEC.
 - 2026-11-13: em `mcp`, `--list` continua sendo a listagem do esqueleto; a
   list do projeto entra por `--list-id`. Em `mcp serve`, `--list <id>`

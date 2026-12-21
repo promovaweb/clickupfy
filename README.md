@@ -46,7 +46,7 @@ agente de IA, com três formas de uso:
 | Modo | Como abrir | Para quê |
 | --- | --- | --- |
 | **CLI** | `clickupfy <command>` | consultar e alterar o ClickUp no terminal, em texto ou `--json` para scripts |
-| **MCP** | `clickupfy mcp serve` | dar ao Claude Code, Codex, OpenCode ou Gemini as tools `clickupfy_*`, presas a um projeto |
+| **MCP** | `clickupfy mcp serve` | dar ao Claude Code, Codex, Antigravity CLI, OpenCode ou Gemini as tools `clickupfy_*`, presas a um projeto |
 | **TUI** | `clickupfy` | ver perfil, workspace e cronômetro em execução de relance |
 
 As API keys ficam cifradas no seu computador e nenhum command, tool ou tela
@@ -178,7 +178,11 @@ fixados como padrão e recusam outro. Com `--read-only`, as tools que alteram
 o ClickUp não aparecem. São mais de 50 tools `clickupfy_*` (tarefas, tags,
 checklists, comentários, Sprints, Docs, tempo e hierarquia), mais uma tool
 por operação do catálogo da API. As skills do ClickUpfy para agentes se
-instalam com `clickupfy agent skill install`.
+instalam para Claude Code, Codex e Antigravity CLI com
+`clickupfy agent skill install`. Para o MCP do agy, use
+`clickupfy mcp setup --clients antigravity --name meu-projeto`: o arquivo
+`~/.gemini/config/mcp_config.json` é global. Esse cliente exige seleção
+explícita e `--project` não muda seu destino. Use um nome por projeto.
 
 ## Saída para scripts
 

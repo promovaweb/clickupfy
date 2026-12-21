@@ -22,7 +22,7 @@ let log: string;
 async function cliIn(cwd: string, args: string[], extra: Record<string, string> = {}) {
   const proc = Bun.spawn(["bun", "run", join(repo, "src", "main.ts"), ...args], {
     cwd,
-    env: { ...env.env, ...extra },
+    env: { ...env.env, HOME: env.home, ...extra },
     stdin: "ignore",
     stdout: "pipe",
     stderr: "pipe",
@@ -53,7 +53,7 @@ beforeAll(async () => {
     writeFileSync(join(skillsDir, name, "SKILL.md"), readFileSync(join(repo, ".codex", "skills", name, "SKILL.md")));
     writeFileSync(join(skillsDir, name, "agents", "openai.yaml"), readFileSync(join(repo, ".codex", "skills", name, "agents", "openai.yaml")));
   }
-  const listing = JSON.stringify(SKILL_NAMES.map((name) => ({ name, path: join(skillsDir, name), scope: "project", agents: ["codex"] })));
+  const listing = JSON.stringify(SKILL_NAMES.map((name) => ({ name, path: join(skillsDir, name), scope: "project", agents: ["Codex", "Claude Code", "Antigravity CLI"] })));
   writeFileSync(join(tools, "listing.json"), listing);
   const script = [
     "#!/bin/sh",
@@ -80,6 +80,7 @@ describe("agent skill", () => {
     const r = await env.cli(["agent", "skill", "list", "--json"]);
     expect(r.code).toBe(0);
     expect(r.json.data.skills.map((s: { name: string }) => s.name)).toEqual(SKILL_NAMES);
+    expect(r.json.data.skills[0].agents).toEqual(["codex", "claude-code", "antigravity-cli"]);
     expect(r.json.data.skills[0].description.length).toBeGreaterThan(10);
   });
 
@@ -98,9 +99,20 @@ describe("agent skill", () => {
     expect(r.code).toBe(0);
     expect(r.json.data.skills.map((s: { name: string }) => s.name)).toEqual(["clickupfy-dev"]);
     const [add, list] = calls();
-    expect(add).toBe("--yes skills add promovaweb/clickupfy --yes --copy --agent codex --skill clickupfy-dev --global");
+    expect(add).toBe("--yes skills add promovaweb/clickupfy --yes --copy --agent codex --agent claude-code --agent antigravity-cli --skill clickupfy-dev --global");
     expect(list).toBe("--yes skills list --json --global");
     expect((await env.cli(["agent", "skill", "install", "nope"])).code).toBe(6);
+  });
+
+  test("install rejects a manager result missing a supported agent", async () => {
+    const path = join(tools, "listing.json");
+    const original = readFileSync(path, "utf8");
+    try {
+      writeFileSync(path, JSON.stringify(JSON.parse(original).map((skill: any) => ({ ...skill, agents: ["codex"] }))));
+      const result = await env.cli(["agent", "skill", "install", "clickupfy-dev", "--json"]);
+      expect(result.code).toBe(1);
+      expect(result.json.error.message).toContain("without registering");
+    } finally { writeFileSync(path, original); }
   });
 
   test("a failing manager exits with 1", async () => {
@@ -119,7 +131,7 @@ describe("agent install", () => {
     writeFileSync(log, "");
     const r = await cliIn(project, ["agent", "init", "--space", "901", "--list", "902", "--sprint-folder", "903", "--json"]);
     expect(r.code).toBe(0);
-    expect(calls()[0]).toContain(`skills add promovaweb/clickupfy --yes --copy --agent codex ${SKILL_NAMES.map((n) => `--skill ${n}`).join(" ")}`);
+    expect(calls()[0]).toContain(`skills add promovaweb/clickupfy --yes --copy --agent codex --agent claude-code --agent antigravity-cli ${SKILL_NAMES.map((n) => `--skill ${n}`).join(" ")}`);
     const expectedArgs = ["mcp", "serve", "--account", "work", "--space", "901", "--list", "902", "--sprint-folder", "903"];
     expect(r.json.data).toMatchObject({ account: "work", name: "promovaweb-clickupfy", args: expectedArgs });
     const mcp = JSON.parse(readFileSync(join(project, ".mcp.json"), "utf8"));

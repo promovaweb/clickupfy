@@ -120,8 +120,10 @@ outras ações desse grupo não possuem opções próprias.
 - o runtime, o terminal e as permissões da pasta;
 - o `settings.json`, a origem da master key, o cofre, o
   `~/.clickupfy/accounts.json`, o perfil resolvido e a presença da API key;
-- o config antigo do ClickUpfy 0.9.0 e os arquivos `.mcp.json` e
-  `.codex/config.toml` do projeto, quando existirem.
+- o config antigo do ClickUpfy 0.9.0, os arquivos `.mcp.json` e
+  `.codex/config.toml` do projeto, o `~/.gemini/config/mcp_config.json` global
+  do Antigravity CLI, os binários (`claude`, `codex`, `agy`) e os arquivos de
+  skills de projeto e globais dos três agentes.
 
 Use `--json` para automação. O comando não faz chamada ao ClickUp e não cria
 arquivos.
@@ -385,12 +387,13 @@ clickupfy mcp serve --list <id> [options]
 ```
 
 `agent skill install` aceita uma lista opcional de skills e chama
-`npx skills add promovaweb/clickupfy --copy --agent codex --skill <nome>...`.
-Sem `--global`, o gerenciador usa `.agents/skills/` e cria ou atualiza
-`skills-lock.json` no projeto. Com `--global`, usa o catálogo global do
-usuário. Para consultar o estado real, use `npx skills list` ou
-`npx skills list --global`; `clickupfy agent skill list` exibe somente o
-catálogo embutido no binário.
+`npx skills add promovaweb/clickupfy --yes --copy --agent codex --agent claude-code --agent antigravity-cli --skill <nome>...`.
+Sem `--global`, o gerenciador grava em `.agents/skills/` (Codex e Antigravity
+CLI) e `.claude/skills/` (Claude Code), e atualiza `skills-lock.json` no
+projeto. Com `--global`, instala nos catálogos globais dos três agentes. Para
+consultar o estado real, use `npx skills list` ou `npx skills list --global`;
+`clickupfy agent skill list` exibe o catálogo embutido no binário com `name`,
+`description` e `agents`.
 
 O comando não oferece `--target`: o gerenciador de skills controla os caminhos
 canônicos. `--force` permanece aceito por compatibilidade.
@@ -401,9 +404,11 @@ canônicos. `--force` permanece aceito por compatibilidade.
 e no `.codex/config.toml`, preservando as outras entradas de cada arquivo.
 `agent init` é o alias.
 
-`mcp setup` grava uma entrada fixada nos quatro formatos de cliente e aceita
-`--name`, `--space`, `--list`, `--clients`, `--project`, `--read-only`,
-`--force` e `--non-interactive`.
+`mcp setup` grava uma entrada fixada nos quatro clientes de projeto por padrão
+(`claude-code`, `codex`, `gemini`, `opencode`) e aceita `--clients antigravity`
+(alias `agy`) para gravar no arquivo global `~/.gemini/config/mcp_config.json`,
+além de `--name`, `--space`, `--list`, `--project`, `--read-only`, `--force` e
+`--non-interactive`.
 
 `mcp serve` exige `--list <id>`, enquanto `mcp` aceita `--list-id <id>`. Os
 dois aceitam `--account <perfil>`, `--workspace <id>`, `--space <id>`,

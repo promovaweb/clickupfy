@@ -11,7 +11,7 @@
 import { error } from "../../app/errors.ts";
 import { ExitCode } from "../../app/exit-codes.ts";
 import { manifest } from "../../app/manifest.ts";
-import { installSkills, readSkill, skillDescription, skillName, SKILL_NAMES } from "../../agent/skills.ts";
+import { installSkills, readSkill, skillDescription, skillName, SKILL_AGENTS, SKILL_NAMES } from "../../agent/skills.ts";
 import { resolveAccount } from "../../clickup/accounts.ts";
 import { writeClientEntries } from "../../mcp/setup.ts";
 import { renderRows } from "../../operations/render.ts";
@@ -38,8 +38,8 @@ const skillCommand: Command = {
       description: "List the skills embedded in the binary.",
       examples: [`${bin} agent skill list --json`],
       run: () => {
-        const skills = SKILL_NAMES.map((name) => ({ name, description: skillDescription(name) }));
-        return { data: { skills }, text: () => renderRows(skills, ["name", "description"]) };
+        const skills = SKILL_NAMES.map((name) => ({ name, description: skillDescription(name), agents: [...SKILL_AGENTS] }));
+        return { data: { skills }, text: () => renderRows(skills, ["name", "description", "agents"]) };
       },
     },
     {
@@ -55,7 +55,7 @@ const skillCommand: Command = {
     },
     {
       name: "install",
-      description: "Install skills with the official manager (npx skills add).",
+      description: "Install skills for Claude Code, Codex and Antigravity CLI with npx skills add.",
       arguments: [{ name: "skills", description: "Skills to install; omit to install all.", variadic: true }],
       options: [
         { name: "--global", description: "Install in the user's global catalog instead of the current project." },
@@ -77,7 +77,7 @@ const installCommand: Command = {
   aliases: ["init"],
   description: "Install the skills and add the pinned MCP server to .mcp.json and .codex/config.toml.",
   longDescription:
-    `Writes the entry ${AGENT_MCP_SERVER} (replacing an existing one) with "mcp serve --account <profile> --space <id> --list <id>" plus the optional pins. Only the profile id goes to the files, never the API key.`,
+    `Writes the entry ${AGENT_MCP_SERVER} (replacing an existing one) with "mcp serve --account <profile> --space <id> --list <id>" plus the optional pins. Only the profile id goes to the files, never the API key. For Antigravity global MCP configuration, use mcp setup --clients antigravity with a unique --name.`,
   options: [
     { name: "--global", description: "Install the skills globally." },
     { name: "--workspace", argument: { name: "id" }, description: "Workspace expected by the MCP server; must be the profile's workspace." },

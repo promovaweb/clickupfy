@@ -131,3 +131,10 @@ Após cada commit bem-sucedido, marque como `pronto` a tarefa ou subtarefa vincu
 | `pronto` | O commit da entrega foi criado. Registre o repositório e o SHA. |
 | `publicado` | O push do commit foi confirmado. Registre remoto, branch e versão ou release quando aplicável. |
 | `concluido` | Encerramento por orientação do usuário após conferir a entrega em produção ou o aceite da entrega interna. |
+
+## Compatibilidade com agentes
+
+As skills próprias do ClickUpfy têm fonte canônica em `.codex/skills/`.
+Links relativos em `.agents/skills/` e `.claude/skills/` expõem os mesmos
+arquivos ao Antigravity CLI (`agy`) e ao Claude Code. Mantenha este arquivo
+e `CLAUDE.md` idênticos e abaixo de 24.000 bytes para o `agy`.

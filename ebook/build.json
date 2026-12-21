@@ -1,25 +1,15 @@
 {
   "schema_version": 1,
-  "version": "2.1.0",
-  "edition": "v2.1.0",
-  "generated_at": "2026-11-29T23:14:53Z",
-  "source_sha256": "f63867eba86a16f6275b1e0fc0c780095a92f308e7d3f62fbf158ce662d33f97",
+  "version": "2.2.0",
+  "edition": "v2.2.0",
+  "generated_at": "2026-12-21T16:48:48Z",
+  "source_sha256": "59ee7ab40dc361c74560416824812f61600b3886e85fe2fdab014ccda6c78420",
   "sources": [
-    ".ebook/build-ebook.sh",
-    ".ebook/epub.css",
-    ".ebook/external-links.lua",
-    ".ebook/extract-document-metadata.py",
-    ".ebook/metadata.yaml",
-    ".ebook/pdf.css",
-    ".ebook/prune-editions.py",
-    ".ebook/strip-document-metadata.lua",
-    ".ebook/template.html",
     "brand/fonts/fonts.css",
     "brand/fonts/inter-latin.woff2",
     "brand/fonts/manrope-latin.woff2",
     "brand/logo/icon.png",
     "brand/logo/icon.svg",
-    "docs/user/README.md",
     "docs/user/agentes.md",
     "docs/user/cli.md",
     "docs/user/conceitos.md",
@@ -29,6 +19,7 @@
     "docs/user/mcp.md",
     "docs/user/primeiro-projeto.md",
     "docs/user/reading-order.txt",
+    "docs/user/README.md",
     "docs/user/referencia-cli-docs-agentes.md",
     "docs/user/referencia-cli-perfis-hierarquia.md",
     "docs/user/referencia-cli-sprints.md",
@@ -40,6 +31,15 @@
     "docs/user/sprints.md",
     "docs/user/tarefas.md",
     "docs/user/time-tracking.md",
+    ".ebook/build-ebook.sh",
+    ".ebook/epub.css",
+    ".ebook/external-links.lua",
+    ".ebook/extract-document-metadata.py",
+    ".ebook/metadata.yaml",
+    ".ebook/pdf.css",
+    ".ebook/prune-editions.py",
+    ".ebook/strip-document-metadata.lua",
+    ".ebook/template.html",
     "ebook/VERSION"
   ],
   "document_metadata": {
@@ -146,12 +146,12 @@
   },
   "artifacts": {
     "pdf": {
-      "file": "ClickUpfy-Guia-do-Usuario-v2.1.0.pdf",
-      "sha256": "fe6c25245e2c41dc3f4b65d4813a7b8c705060bfc67a7c71ff25000d1fce8feb"
+      "file": "ClickUpfy-Guia-do-Usuario-v2.2.0.pdf",
+      "sha256": "c037c1def99c2342487d1d59c43b6443d3c58bfb4efc0a9702c0c67aa117f93f"
     },
     "epub": {
-      "file": "ClickUpfy-Guia-do-Usuario-v2.1.0.epub",
-      "sha256": "0f62ef92600b87126f4335f7f892bc90d67b3a6f274539a69007c28476e161fc"
+      "file": "ClickUpfy-Guia-do-Usuario-v2.2.0.epub",
+      "sha256": "e59be5c0f9c4bc316b26b470e5519def45c84da815cba7f55a234853c474c839"
     }
   }
 }

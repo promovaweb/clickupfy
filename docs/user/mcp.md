@@ -226,3 +226,21 @@ o recarregamento do processo:
 
 A [referência do CLI](cli.md) reúne os comandos e as flags usados para
 reproduzir o servidor manualmente quando o diagnóstico exigir uma comparação.
+
+## Antigravity CLI (agy)
+
+O cliente `antigravity` (sinônimo `agy`) exige seleção explícita. Ele grava
+`~/.gemini/config/mcp_config.json`, na chave `mcpServers`, com `command`,
+`args` e `disabled: false`. Esse arquivo é global e vale para todas as
+sessões. `--project` não muda seu destino. Use um nome por projeto;
+um nome existente exige `--force`. Nenhuma API key entra no arquivo.
+
+```bash
+clickupfy mcp setup --name meu-projeto --account trabalho --space 10 --list 30 --clients antigravity --non-interactive
+```
+
+Sem `--clients`, continuam os quatro clientes de projeto: `claude-code`,
+`codex`, `gemini` e `opencode`. O `agent install` mantém os MCPs locais
+do Claude Code e do Codex; para o agy, execute o setup explícito acima.
+Reinicie o cliente depois de configurar. No Codex, o projeto precisa ser
+confiável para carregar `.codex/config.toml`.
