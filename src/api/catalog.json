@@ -3,12 +3,12 @@
     {
       "version": "v2",
       "url": "https://developer.clickup.com/openapi/clickup-api-v2-reference.json",
-      "sha256": "033ac9d01ef8cb8082bfa933da8dd399dd454a7b505c41e603f52036a90e10f2"
+      "sha256": "6e301a1cd7eccc553216fc4d0c11286bcb5ab8a1acea43266c4aa91739b4f0f4"
     },
     {
       "version": "v3",
       "url": "https://developer.clickup.com/openapi/ClickUp_PUBLIC_API_V3.yaml",
-      "sha256": "c957785e02d0037cefbafddfc72de4841fd0f5cd3f6eb1b56e95b5f3ec3bae74"
+      "sha256": "8924bf512da597bb75525e409e008a74c4a40a7a2b2582935c78642e3657cced"
     }
   ],
   "operations": [
@@ -704,12 +704,16 @@
             "schema": {
               "title": "CreateTaskCommentrequest",
               "required": [
-                "comment_text",
                 "notify_all"
               ],
               "type": "object",
               "properties": {
                 "comment_text": {
+                  "description": "The plain-text content of the comment. Provide either `comment_text` or `comment_markdown`, not both.",
+                  "type": "string"
+                },
+                "comment_markdown": {
+                  "description": "The Markdown content of the comment, converted to rich text formatting (bold, italics, lists, links, code). Provide either `comment_text` or `comment_markdown`, not both.",
                   "type": "string"
                 },
                 "assignee": {
@@ -732,14 +736,30 @@
                   "assignee": 183,
                   "group_assignee": "d01f92f-48ca-446d-88a1-0beb0e8f5f14",
                   "notify_all": true
+                },
+                {
+                  "comment_markdown": "Task comment with **bold** text and a [link](https://clickup.com)",
+                  "notify_all": true
                 }
               ]
             },
-            "example": {
-              "comment_text": "Task comment content",
-              "assignee": 183,
-              "group_assignee": "dd01f92f-48ca-446d-88a1-0beb0e8f5f14",
-              "notify_all": true
+            "examples": {
+              "plain_text": {
+                "summary": "Plain text",
+                "value": {
+                  "comment_text": "Task comment content",
+                  "assignee": 183,
+                  "group_assignee": "dd01f92f-48ca-446d-88a1-0beb0e8f5f14",
+                  "notify_all": true
+                }
+              },
+              "markdown": {
+                "summary": "Markdown",
+                "value": {
+                  "comment_markdown": "Task comment with **bold** text and a [link](https://clickup.com)",
+                  "notify_all": true
+                }
+              }
             }
           }
         },
@@ -1153,12 +1173,16 @@
             "schema": {
               "title": "CreateTaskCommentrequest",
               "required": [
-                "comment_text",
                 "notify_all"
               ],
               "type": "object",
               "properties": {
                 "comment_text": {
+                  "description": "The plain-text content of the comment. Provide either `comment_text` or `comment_markdown`, not both.",
+                  "type": "string"
+                },
+                "comment_markdown": {
+                  "description": "The Markdown content of the comment, converted to rich text formatting (bold, italics, lists, links, code). Provide either `comment_text` or `comment_markdown`, not both.",
                   "type": "string"
                 },
                 "assignee": {
@@ -1180,6 +1204,10 @@
                   "comment_text": "Task comment content",
                   "assignee": 183,
                   "group_assignee": "d01f92f-48ca-446d-88a1-0beb0e8f5f14",
+                  "notify_all": true
+                },
+                {
+                  "comment_markdown": "Task comment with **bold** text and a [link](https://clickup.com)",
                   "notify_all": true
                 }
               ]
@@ -13520,7 +13548,7 @@
         {
           "name": "description_format",
           "in": "query",
-          "description": "Format of the Channel description (Default: text/md).",
+          "description": "The format of content field values (Default: text/md).",
           "required": false,
           "schema": {
             "type": "string",
@@ -13558,6 +13586,7 @@
           "required": false,
           "schema": {
             "type": "boolean",
+            "example": true,
             "default": false
           }
         },
@@ -13568,6 +13597,7 @@
           "required": false,
           "schema": {
             "type": "boolean",
+            "example": true,
             "default": false
           }
         },
@@ -13583,9 +13613,19 @@
         {
           "name": "channel_types",
           "in": "query",
-          "description": "Specify the types of Channels to return from the request.",
+          "description": "Specify the types of Channels to return from the request. Supported values are `CHANNEL`, `DM` (a direct message between two people, or a person and themself) and `GROUP_DM` (a direct message among three or more people), and they are case-sensitive. To request several types, repeat the parameter (`channel_types=CHANNEL&channel_types=DM`) or use the bracket form (`channel_types[]=CHANNEL&channel_types[]=DM`). A comma-separated list such as `channel_types=CHANNEL,DM` is not supported and returns a 400 error.",
           "required": false,
-          "schema": {}
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "CHANNEL",
+                "DM",
+                "GROUP_DM"
+              ]
+            }
+          }
         }
       ],
       "request": {},
@@ -13714,17 +13754,17 @@
                   ]
                 },
                 "location": {
-                  "description": "The location of the chat: space, folder, or list",
+                  "description": "The location of the chat: Space, Folder, or list.",
                   "allOf": [
                     {
                       "type": "object",
                       "properties": {
                         "id": {
-                          "description": "The ID of the hierarchy entity where the chat is to be located",
+                          "description": "The ID of the hierarchy entity where the chat is to be located.",
                           "type": "string"
                         },
                         "type": {
-                          "description": "The type of the location. Must be a space, folder, or list.",
+                          "description": "The type of the location. Must be a Space, Folder, or list.",
                           "type": "string",
                           "enum": [
                             "folder",
@@ -13780,7 +13820,7 @@
               "type": "object",
               "properties": {
                 "user_ids": {
-                  "description": "The unique user IDs of participants in the direct message Chat, up to 15. A Self DM is created when no user IDs are provided",
+                  "description": "The unique user IDs of participants in the direct message Chat, up to 15. A Self DM is created when no user IDs are provided.",
                   "type": "array",
                   "items": {
                     "type": "string"
@@ -13828,7 +13868,7 @@
         {
           "name": "description_format",
           "in": "query",
-          "description": "Format of the Channel description (Default: text/md).",
+          "description": "The format of content field values (Default: text/md).",
           "required": false,
           "schema": {
             "type": "string",
@@ -13881,7 +13921,7 @@
               "type": "object",
               "properties": {
                 "content_format": {
-                  "description": "The format of content field values (Default: text/md)",
+                  "description": "The format of content field values (Default: text/md).",
                   "type": "string",
                   "default": "text/md",
                   "enum": [
@@ -13894,17 +13934,17 @@
                   "type": "string"
                 },
                 "location": {
-                  "description": "The updated location of the chat: space, folder, or list",
+                  "description": "The updated location of the chat: Space, Folder, or list.",
                   "allOf": [
                     {
                       "type": "object",
                       "properties": {
                         "id": {
-                          "description": "The ID of the hierarchy entity where the chat is to be located",
+                          "description": "The ID of the hierarchy entity where the chat is to be located.",
                           "type": "string"
                         },
                         "type": {
-                          "description": "The type of the location. Must be a space, folder, or list.",
+                          "description": "The type of the location. Must be a Space, Folder, or list.",
                           "type": "string",
                           "enum": [
                             "folder",
@@ -14141,7 +14181,7 @@
         {
           "name": "content_format",
           "in": "query",
-          "description": "Format of the message content (Default: text/md).",
+          "description": "The format of content field values (Default: text/md).",
           "required": false,
           "schema": {
             "type": "string",
@@ -14219,7 +14259,7 @@
                   "type": "number"
                 },
                 "type": {
-                  "description": "The type of message.",
+                  "description": "The type of message. Use `message` for a regular chat message, or `post` for a post. When using `post`, you may optionally include `post_data` to specify a subtype and title.",
                   "type": "string",
                   "enum": [
                     "message",
@@ -14227,13 +14267,13 @@
                   ]
                 },
                 "content": {
-                  "description": "The full content of the message to be created. Note: Some code examples may display additional backslashes.",
+                  "description": "The full content of the message to be created. In `text/md`, `[title](#attachment#<attachment_id>)` adds a file and `![title](#attachment#<attachment_id>)` adds an inline image; the attachment must already be uploaded to this Workspace, and its stored title is shown instead of `title`.",
                   "format": "RichText",
                   "maxLength": 40000,
                   "type": "string"
                 },
                 "reactions": {
-                  "description": "The reactions to the message that exist at creation time",
+                  "description": "The reactions to the message that exist at creation time.",
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -14260,7 +14300,7 @@
                   "maxItems": 10
                 },
                 "followers": {
-                  "description": "The ids of the followers of the message",
+                  "description": "The ids of the followers of the message.",
                   "type": "array",
                   "items": {
                     "type": "string"
@@ -14268,7 +14308,7 @@
                   "maxItems": 10
                 },
                 "content_format": {
-                  "description": "The format of the Chat Message content (Default: text/md)",
+                  "description": "The format of content field values (Default: text/md).",
                   "type": "string",
                   "default": "text/md",
                   "enum": [
@@ -14277,16 +14317,11 @@
                   ]
                 },
                 "post_data": {
-                  "description": "The data of the post message.",
+                  "description": "Additional data for post-type messages. Required only when `type` is `post`. If omitted, a default post subtype for the Workspace will be used automatically. When provided, `subtype.id` is required (use the List Post Subtypes endpoint to get valid IDs).",
                   "allOf": [
                     {
                       "type": "object",
                       "properties": {
-                        "title": {
-                          "description": "The title of the chat post.",
-                          "type": "string",
-                          "maxLength": 255
-                        },
                         "subtype": {
                           "description": "The subtype of the chat post.",
                           "allOf": [
@@ -14294,7 +14329,7 @@
                               "type": "object",
                               "properties": {
                                 "id": {
-                                  "description": "The subtype ID of the chat post. You can retrieve the available subtypes for your Workspace using the [Get Post Subtype IDs](https://developer.clickup.com/reference/getsubtypes) endpoint.",
+                                  "description": "The subtype ID of the chat post. You can retrieve the available subtypes for your Workspace using the [Retrieve post subtypes](https://developer.clickup.com/reference/getsubtypes) endpoint.",
                                   "type": "string"
                                 }
                               },
@@ -14303,10 +14338,14 @@
                               ]
                             }
                           ]
+                        },
+                        "title": {
+                          "description": "The title of the chat post.",
+                          "type": "string",
+                          "maxLength": 255
                         }
                       },
                       "required": [
-                        "title",
                         "subtype"
                       ]
                     }
@@ -14322,6 +14361,55 @@
         }
       },
       "documentation": "https://developer.clickup.com/reference/createchatmessage"
+    },
+    {
+      "id": "getChatMessage",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/chat/messages/{message_id}",
+      "cli": "v3-get-chat-message",
+      "tool": "clickupfy_api_v3_get_chat_message",
+      "group": "Chat",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "message_id",
+          "in": "path",
+          "description": "The ID of the specified message.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "89990000000007"
+          }
+        },
+        {
+          "name": "content_format",
+          "in": "query",
+          "description": "The format of content field values (Default: text/md).",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "text/md",
+            "enum": [
+              "text/md",
+              "text/plain"
+            ]
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getchatmessage"
     },
     {
       "id": "patchChatMessage",
@@ -14350,7 +14438,8 @@
           "description": "The ID of the specified message.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "89990000000007"
           }
         }
       ],
@@ -14370,13 +14459,13 @@
                   "type": "string"
                 },
                 "content": {
-                  "description": "The full content of the message to be created",
+                  "description": "The full content of the message to be created. In `text/md`, `[title](#attachment#<attachment_id>)` adds a file and `![title](#attachment#<attachment_id>)` adds an inline image; the attachment must already be uploaded to this Workspace, and its stored title is shown instead of `title`.",
                   "format": "RichText",
                   "maxLength": 40000,
                   "type": "string"
                 },
                 "content_format": {
-                  "description": "The format of the Chat Message content (Default: text/md)",
+                  "description": "The format of content field values (Default: text/md).",
                   "type": "string",
                   "default": "text/md",
                   "enum": [
@@ -14417,7 +14506,7 @@
                   ]
                 },
                 "resolved": {
-                  "description": "The resolved status of the message.",
+                  "description": "Whether the message is resolved.",
                   "type": "boolean"
                 }
               }
@@ -14454,7 +14543,8 @@
           "description": "The ID of the specified message.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "89990000000007"
           }
         }
       ],
@@ -14488,7 +14578,8 @@
           "description": "The ID of the specified message.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "89990000000007"
           }
         },
         {
@@ -14543,7 +14634,8 @@
           "description": "The ID of the specified message.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "89990000000007"
           }
         }
       ],
@@ -14595,7 +14687,8 @@
           "description": "The ID of the specified message.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "89990000000007"
           }
         },
         {
@@ -14638,7 +14731,8 @@
           "description": "The ID of the specified message.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "89990000000007"
           }
         },
         {
@@ -14665,7 +14759,7 @@
         {
           "name": "content_format",
           "in": "query",
-          "description": "Format of the message content (Default: text/md).",
+          "description": "The format of content field values (Default: text/md).",
           "required": false,
           "schema": {
             "type": "string",
@@ -14707,7 +14801,8 @@
           "description": "The ID of the specified message.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "89990000000007"
           }
         }
       ],
@@ -14743,7 +14838,7 @@
                   "type": "number"
                 },
                 "type": {
-                  "description": "The type of message.",
+                  "description": "The type of message. Use `message` for a regular chat message, or `post` for a post. When using `post`, you may optionally include `post_data` to specify a subtype and title.",
                   "type": "string",
                   "enum": [
                     "message",
@@ -14751,13 +14846,13 @@
                   ]
                 },
                 "content": {
-                  "description": "The full content of the message to be created. Note: Some code examples may display additional backslashes.",
+                  "description": "The full content of the message to be created. In `text/md`, `[title](#attachment#<attachment_id>)` adds a file and `![title](#attachment#<attachment_id>)` adds an inline image; the attachment must already be uploaded to this Workspace, and its stored title is shown instead of `title`.",
                   "format": "RichText",
                   "maxLength": 40000,
                   "type": "string"
                 },
                 "reactions": {
-                  "description": "The reactions to the message that exist at creation time",
+                  "description": "The reactions to the message that exist at creation time.",
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -14784,7 +14879,7 @@
                   "maxItems": 10
                 },
                 "followers": {
-                  "description": "The ids of the followers of the message",
+                  "description": "The ids of the followers of the message.",
                   "type": "array",
                   "items": {
                     "type": "string"
@@ -14792,7 +14887,7 @@
                   "maxItems": 10
                 },
                 "content_format": {
-                  "description": "The format of the Chat Message content (Default: text/md)",
+                  "description": "The format of content field values (Default: text/md).",
                   "type": "string",
                   "default": "text/md",
                   "enum": [
@@ -14801,16 +14896,11 @@
                   ]
                 },
                 "post_data": {
-                  "description": "The data of the post message.",
+                  "description": "Additional data for post-type messages. Required only when `type` is `post`. If omitted, a default post subtype for the Workspace will be used automatically. When provided, `subtype.id` is required (use the List Post Subtypes endpoint to get valid IDs).",
                   "allOf": [
                     {
                       "type": "object",
                       "properties": {
-                        "title": {
-                          "description": "The title of the chat post.",
-                          "type": "string",
-                          "maxLength": 255
-                        },
                         "subtype": {
                           "description": "The subtype of the chat post.",
                           "allOf": [
@@ -14818,7 +14908,7 @@
                               "type": "object",
                               "properties": {
                                 "id": {
-                                  "description": "The subtype ID of the chat post. You can retrieve the available subtypes for your Workspace using the [Get Post Subtype IDs](https://developer.clickup.com/reference/getsubtypes) endpoint.",
+                                  "description": "The subtype ID of the chat post. You can retrieve the available subtypes for your Workspace using the [Retrieve post subtypes](https://developer.clickup.com/reference/getsubtypes) endpoint.",
                                   "type": "string"
                                 }
                               },
@@ -14827,14 +14917,23 @@
                               ]
                             }
                           ]
+                        },
+                        "title": {
+                          "description": "The title of the chat post.",
+                          "type": "string",
+                          "maxLength": 255
                         }
                       },
                       "required": [
-                        "title",
                         "subtype"
                       ]
                     }
                   ]
+                },
+                "send_reply_to_channel": {
+                  "description": "Whether the reply is also shown in the Channel, like \"Also send to Channel\" in the app. Defaults to `false`, which keeps the reply in the thread only.",
+                  "type": "boolean",
+                  "default": false
                 }
               },
               "required": [
@@ -14874,7 +14973,8 @@
           "description": "The ID of the specified message.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "89990000000007"
           }
         },
         {
@@ -14903,6 +15003,1312 @@
       "documentation": "https://developer.clickup.com/reference/getchatmessagetaggedusers"
     },
     {
+      "id": "followChatChannel",
+      "version": "v3",
+      "method": "POST",
+      "path": "/workspaces/{workspace_id}/chat/channels/{channel_id}/followers/{user_id}",
+      "cli": "v3-follow-chat-channel",
+      "tool": "clickupfy_api_v3_follow_chat_channel",
+      "group": "Chat",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "channel_id",
+          "in": "path",
+          "description": "The ID of the specified Channel.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "description": "The ID of the user to add to or remove from the Channel followers.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "300001"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/followchatchannel"
+    },
+    {
+      "id": "unfollowChatChannel",
+      "version": "v3",
+      "method": "DELETE",
+      "path": "/workspaces/{workspace_id}/chat/channels/{channel_id}/followers/{user_id}",
+      "cli": "v3-unfollow-chat-channel",
+      "tool": "clickupfy_api_v3_unfollow_chat_channel",
+      "group": "Chat",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "channel_id",
+          "in": "path",
+          "description": "The ID of the specified Channel.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "description": "The ID of the user to add to or remove from the Channel followers.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "300001"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/unfollowchatchannel"
+    },
+    {
+      "id": "getChannelScheduledChatMessages",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/chat/channels/{channel_id}/scheduled_messages",
+      "cli": "v3-get-channel-scheduled-chat-messages",
+      "tool": "clickupfy_api_v3_get_channel_scheduled_chat_messages",
+      "group": "Chat",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "channel_id",
+          "in": "path",
+          "description": "The ID of the Channel where the messages live.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "content_format",
+          "in": "query",
+          "description": "The format of content field values (Default: text/md).",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "text/md",
+            "enum": [
+              "text/md",
+              "text/plain"
+            ]
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getchannelscheduledchatmessages"
+    },
+    {
+      "id": "createScheduledChatMessage",
+      "version": "v3",
+      "method": "POST",
+      "path": "/workspaces/{workspace_id}/chat/channels/{channel_id}/scheduled_messages",
+      "cli": "v3-create-scheduled-chat-message",
+      "tool": "clickupfy_api_v3_create_scheduled_chat_message",
+      "group": "Chat",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "channel_id",
+          "in": "path",
+          "description": "The ID of the Channel where the messages live.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "assignee": {
+                  "description": "The possible assignee of the message.",
+                  "type": "string"
+                },
+                "group_assignee": {
+                  "description": "The possible group assignee of the message.",
+                  "type": "string"
+                },
+                "triaged_action": {
+                  "description": "The triaged action applied to the message.",
+                  "type": "number",
+                  "enum": [
+                    1,
+                    2
+                  ]
+                },
+                "triaged_object_id": {
+                  "description": "The message triaged action object id.",
+                  "type": "string"
+                },
+                "triaged_object_type": {
+                  "description": "The message triaged action object type.",
+                  "type": "number"
+                },
+                "type": {
+                  "description": "The type of message. Use `message` for a regular chat message, or `post` for a post. When using `post`, you may optionally include `post_data` to specify a subtype and title.",
+                  "type": "string",
+                  "enum": [
+                    "message",
+                    "post"
+                  ]
+                },
+                "content": {
+                  "description": "The full content of the message to be created. In `text/md`, `[title](#attachment#<attachment_id>)` adds a file and `![title](#attachment#<attachment_id>)` adds an inline image; the attachment must already be uploaded to this Workspace, and its stored title is shown instead of `title`.",
+                  "format": "RichText",
+                  "maxLength": 40000,
+                  "type": "string"
+                },
+                "followers": {
+                  "description": "The ids of the followers of the message.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 10
+                },
+                "content_format": {
+                  "description": "The format of content field values (Default: text/md).",
+                  "type": "string",
+                  "default": "text/md",
+                  "enum": [
+                    "text/md",
+                    "text/plain"
+                  ]
+                },
+                "post_data": {
+                  "description": "Additional data for post-type messages. Required only when `type` is `post`. If omitted, a default post subtype for the Workspace will be used automatically. When provided, `subtype.id` is required (use the List Post Subtypes endpoint to get valid IDs).",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "subtype": {
+                          "description": "The subtype of the chat post.",
+                          "allOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "description": "The subtype ID of the chat post. You can retrieve the available subtypes for your Workspace using the [Retrieve post subtypes](https://developer.clickup.com/reference/getsubtypes) endpoint.",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ]
+                            }
+                          ]
+                        },
+                        "title": {
+                          "description": "The title of the chat post.",
+                          "type": "string",
+                          "maxLength": 255
+                        }
+                      },
+                      "required": [
+                        "subtype"
+                      ]
+                    }
+                  ]
+                },
+                "scheduled_at": {
+                  "description": "The date & time to send the message (Unix epoch milliseconds timestamp). It must be at least 1 minute and at most 30 days in the future.",
+                  "type": "integer",
+                  "example": 1767261600000
+                }
+              },
+              "required": [
+                "type",
+                "content",
+                "scheduled_at"
+              ]
+            }
+          }
+        }
+      },
+      "documentation": "https://developer.clickup.com/reference/createscheduledchatmessage"
+    },
+    {
+      "id": "getScheduledChatMessages",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/chat/scheduled_messages",
+      "cli": "v3-get-scheduled-chat-messages",
+      "tool": "clickupfy_api_v3_get_scheduled_chat_messages",
+      "group": "Chat",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "content_format",
+          "in": "query",
+          "description": "The format of content field values (Default: text/md).",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "text/md",
+            "enum": [
+              "text/md",
+              "text/plain"
+            ]
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getscheduledchatmessages"
+    },
+    {
+      "id": "getScheduledChatMessage",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/chat/scheduled_messages/{scheduled_message_id}",
+      "cli": "v3-get-scheduled-chat-message",
+      "tool": "clickupfy_api_v3_get_scheduled_chat_message",
+      "group": "Chat",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "scheduled_message_id",
+          "in": "path",
+          "description": "The ID of the scheduled message.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "1024"
+          }
+        },
+        {
+          "name": "content_format",
+          "in": "query",
+          "description": "The format of content field values (Default: text/md).",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "text/md",
+            "enum": [
+              "text/md",
+              "text/plain"
+            ]
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getscheduledchatmessage"
+    },
+    {
+      "id": "patchScheduledChatMessage",
+      "version": "v3",
+      "method": "PATCH",
+      "path": "/workspaces/{workspace_id}/chat/scheduled_messages/{scheduled_message_id}",
+      "cli": "v3-patch-scheduled-chat-message",
+      "tool": "clickupfy_api_v3_patch_scheduled_chat_message",
+      "group": "Chat",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "scheduled_message_id",
+          "in": "path",
+          "description": "The ID of the scheduled message.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "1024"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "description": "The new content of the message.",
+                  "format": "RichText",
+                  "maxLength": 40000,
+                  "type": "string"
+                },
+                "content_format": {
+                  "description": "The format of content field values (Default: text/md).",
+                  "type": "string",
+                  "default": "text/md",
+                  "enum": [
+                    "text/md",
+                    "text/plain"
+                  ]
+                },
+                "scheduled_at": {
+                  "description": "The new date & time to send the message (Unix epoch milliseconds timestamp). It must be at least 1 minute and at most 30 days in the future.",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "documentation": "https://developer.clickup.com/reference/patchscheduledchatmessage"
+    },
+    {
+      "id": "deleteScheduledChatMessage",
+      "version": "v3",
+      "method": "DELETE",
+      "path": "/workspaces/{workspace_id}/chat/scheduled_messages/{scheduled_message_id}",
+      "cli": "v3-delete-scheduled-chat-message",
+      "tool": "clickupfy_api_v3_delete_scheduled_chat_message",
+      "group": "Chat",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "scheduled_message_id",
+          "in": "path",
+          "description": "The ID of the scheduled message.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "1024"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/deletescheduledchatmessage"
+    },
+    {
+      "id": "getSubtypes",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/comments/types/{comment_type}/subtypes",
+      "cli": "v3-get-subtypes",
+      "tool": "clickupfy_api_v3_get_subtypes",
+      "group": "Chat",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the logged-in user's Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "example": 9999000001
+          }
+        },
+        {
+          "name": "comment_type",
+          "in": "path",
+          "description": "The type of message whose subtypes to return. Only `post` messages have subtypes.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "post"
+            ]
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getsubtypes"
+    },
+    {
+      "id": "listSkills",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/ai/skills",
+      "cli": "v3-list-skills",
+      "tool": "clickupfy_api_v3_list_skills",
+      "group": "AI Skills",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "9007199254740991"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "description": "Only Skills in this status, one value per request. Drafts are only ever your own.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "active",
+              "disabled"
+            ]
+          }
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "description": "Only Skills in this category, matched case-insensitively against the Category option name without its leading emoji.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "example": "Code & Development",
+            "maxLength": 255,
+            "minLength": 1
+          }
+        },
+        {
+          "name": "creator_id",
+          "in": "query",
+          "description": "The ID of a user. Returns only the Skills that user created.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "example": "306945",
+            "maxLength": 15
+          }
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "description": "Only Skills whose name or summary contains this text, case-insensitive.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "example": "test case",
+            "maxLength": 200,
+            "minLength": 1
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/listskills"
+    },
+    {
+      "id": "createSkill",
+      "version": "v3",
+      "method": "POST",
+      "path": "/workspaces/{workspace_id}/ai/skills",
+      "cli": "v3-create-skill",
+      "tool": "clickupfy_api_v3_create_skill",
+      "group": "AI Skills",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "9007199254740991"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The name of the Skill.",
+                  "type": "string",
+                  "example": "SANITY-CHECK",
+                  "maxLength": 2048,
+                  "minLength": 1
+                },
+                "instructions": {
+                  "description": "The instructions of the Skill, as Markdown.",
+                  "type": "string",
+                  "example": "# Checks\n\n1. Every step names its expected result.",
+                  "maxLength": 262144,
+                  "minLength": 1
+                },
+                "summary": {
+                  "description": "A short description of what the Skill does. Empty when omitted.",
+                  "type": "string",
+                  "example": "Checks a drafted test case before it is submitted.",
+                  "maxLength": 1024
+                },
+                "category": {
+                  "description": "The category of a top-level Skill: an option name of the Workspace Category dropdown, matched case-insensitively without its leading emoji. Not accepted on a sub-skill.",
+                  "type": "string",
+                  "example": "Code & Development",
+                  "maxLength": 255,
+                  "minLength": 1
+                },
+                "status": {
+                  "description": "The status the Skill starts in. A draft is visible only to you, so a sub-skill of a shared Skill is usually created active.",
+                  "type": "string",
+                  "default": "draft",
+                  "enum": [
+                    "draft",
+                    "active"
+                  ]
+                },
+                "parent_id": {
+                  "description": "The ID of the Skill to create this one under, making it a direct sub-skill. Omit it for a top-level Skill.",
+                  "type": "string",
+                  "example": "8xdfyqd0t",
+                  "maxLength": 64,
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name",
+                "instructions"
+              ]
+            }
+          }
+        }
+      },
+      "documentation": "https://developer.clickup.com/reference/createskill"
+    },
+    {
+      "id": "getSkill",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/ai/skills/{skill_id}",
+      "cli": "v3-get-skill",
+      "tool": "clickupfy_api_v3_get_skill",
+      "group": "AI Skills",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "9007199254740991"
+          }
+        },
+        {
+          "name": "skill_id",
+          "in": "path",
+          "description": "The ID of the Skill.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "8xdfyqd0t"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getskill"
+    },
+    {
+      "id": "updateSkill",
+      "version": "v3",
+      "method": "PATCH",
+      "path": "/workspaces/{workspace_id}/ai/skills/{skill_id}",
+      "cli": "v3-update-skill",
+      "tool": "clickupfy_api_v3_update_skill",
+      "group": "AI Skills",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "9007199254740991"
+          }
+        },
+        {
+          "name": "skill_id",
+          "in": "path",
+          "description": "The ID of the Skill.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "8xdfyqd0t"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The new name of the Skill.",
+                  "type": "string",
+                  "example": "SANITY-CHECK",
+                  "maxLength": 2048,
+                  "minLength": 1
+                },
+                "instructions": {
+                  "description": "The new instructions of the Skill, as Markdown. They replace the current instructions.",
+                  "type": "string",
+                  "example": "# Checks\n\n1. Every step names its expected result.",
+                  "maxLength": 262144,
+                  "minLength": 1
+                },
+                "summary": {
+                  "description": "The new summary of the Skill. An empty string clears it.",
+                  "type": "string",
+                  "example": "Checks a drafted test case before it is submitted.",
+                  "maxLength": 1024
+                },
+                "category": {
+                  "description": "The new category of a top-level Skill: an option name of the Workspace Category dropdown, matched case-insensitively without its leading emoji. An empty string clears it. Not accepted on a sub-skill.",
+                  "type": "string",
+                  "example": "Code & Development",
+                  "maxLength": 255
+                },
+                "status": {
+                  "description": "The new status of the Skill: draft is visible only to its creator and can be set by the creator alone, active is loaded by Brain, disabled stays listed but Brain no longer loads it.",
+                  "type": "string",
+                  "enum": [
+                    "draft",
+                    "active",
+                    "disabled"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "documentation": "https://developer.clickup.com/reference/updateskill"
+    },
+    {
+      "id": "deleteSkill",
+      "version": "v3",
+      "method": "DELETE",
+      "path": "/workspaces/{workspace_id}/ai/skills/{skill_id}",
+      "cli": "v3-delete-skill",
+      "tool": "clickupfy_api_v3_delete_skill",
+      "group": "AI Skills",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "9007199254740991"
+          }
+        },
+        {
+          "name": "skill_id",
+          "in": "path",
+          "description": "The ID of the Skill.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "8xdfyqd0t"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/deleteskill"
+    },
+    {
+      "id": "getOidcUserinfo",
+      "version": "v3",
+      "method": "GET",
+      "path": "/users/userinfo",
+      "cli": "v3-get-oidc-userinfo",
+      "tool": "clickupfy_api_v3_get_oidc_userinfo",
+      "group": "Authorization",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getoidcuserinfo"
+    },
+    {
+      "id": "postOidcUserinfo",
+      "version": "v3",
+      "method": "POST",
+      "path": "/users/userinfo",
+      "cli": "v3-post-oidc-userinfo",
+      "tool": "clickupfy_api_v3_post_oidc_userinfo",
+      "group": "Authorization",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/postoidcuserinfo"
+    },
+    {
+      "id": "getOidcJwks",
+      "version": "v3",
+      "method": "GET",
+      "path": "/utils/oidc/jwks",
+      "cli": "v3-get-oidc-jwks",
+      "tool": "clickupfy_api_v3_get_oidc_jwks",
+      "group": "Authorization",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getoidcjwks"
+    },
+    {
+      "id": "publicGetAcl",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/{entity_type}/{entity_id}/acls",
+      "cli": "v3-public-get-acl",
+      "tool": "clickupfy_api_v3_public_get_acl",
+      "group": "Privacy and Access",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "entity_type",
+          "in": "path",
+          "description": "The type of the object or location.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "customField",
+              "dashboard",
+              "folder",
+              "goal",
+              "goalFolder",
+              "list",
+              "space",
+              "task",
+              "view"
+            ]
+          }
+        },
+        {
+          "name": "entity_id",
+          "in": "path",
+          "description": "The ID of the object or location.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/publicgetacl"
+    },
+    {
+      "id": "publicPatchAcl",
+      "version": "v3",
+      "method": "PATCH",
+      "path": "/workspaces/{workspace_id}/{entity_type}/{entity_id}/acls",
+      "cli": "v3-public-patch-acl",
+      "tool": "clickupfy_api_v3_public_patch_acl",
+      "group": "Privacy and Access",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "entity_type",
+          "in": "path",
+          "description": "The type of the object or location.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "customField",
+              "dashboard",
+              "folder",
+              "goal",
+              "goalFolder",
+              "list",
+              "space",
+              "task",
+              "view"
+            ]
+          }
+        },
+        {
+          "name": "entity_id",
+          "in": "path",
+          "description": "The ID of the object or location.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "private": {
+                  "description": "Whether the object or location is private.",
+                  "type": "boolean"
+                },
+                "entries": {
+                  "description": "The users and user groups (Teams) to give, change or remove access for.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "description": "Whether `id` is a user or a user group (Team).",
+                        "type": "string",
+                        "enum": [
+                          "user",
+                          "group"
+                        ]
+                      },
+                      "id": {
+                        "description": "The ID of the user or user group (Team) to give, change or remove access for.",
+                        "type": "string"
+                      },
+                      "permission_level": {
+                        "description": "The permission level to give the user or user group (Team): `1` (View only), `3` (Comment), `4` (Edit), `5` (Full edit), or the ID of a custom permission level. `null` removes their access.",
+                        "type": "integer",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "id"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "documentation": "https://developer.clickup.com/reference/publicpatchacl"
+    },
+    {
+      "id": "publicGetEffectiveAcl",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/{entity_type}/{entity_id}/acls/effective",
+      "cli": "v3-public-get-effective-acl",
+      "tool": "clickupfy_api_v3_public_get_effective_acl",
+      "group": "Privacy and Access",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "entity_type",
+          "in": "path",
+          "description": "The type of the object or location.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "customField",
+              "dashboard",
+              "folder",
+              "goal",
+              "goalFolder",
+              "list",
+              "space",
+              "task",
+              "view"
+            ]
+          }
+        },
+        {
+          "name": "entity_id",
+          "in": "path",
+          "description": "The ID of the object or location.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/publicgeteffectiveacl"
+    },
+    {
+      "id": "publicGetEffectiveAclEntries",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/{entity_type}/{entity_id}/acls/effective/entries",
+      "cli": "v3-public-get-effective-acl-entries",
+      "tool": "clickupfy_api_v3_public_get_effective_acl_entries",
+      "group": "Privacy and Access",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "entity_type",
+          "in": "path",
+          "description": "The type of the object or location.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "customField",
+              "dashboard",
+              "folder",
+              "goal",
+              "goalFolder",
+              "list",
+              "space",
+              "task",
+              "view"
+            ]
+          }
+        },
+        {
+          "name": "entity_id",
+          "in": "path",
+          "description": "The ID of the object or location.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/publicgeteffectiveaclentries"
+    },
+    {
+      "id": "publicGetAclEntries",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/{entity_type}/{entity_id}/acls/entries",
+      "cli": "v3-public-get-acl-entries",
+      "tool": "clickupfy_api_v3_public_get_acl_entries",
+      "group": "Privacy and Access",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "entity_type",
+          "in": "path",
+          "description": "The type of the object or location.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "customField",
+              "dashboard",
+              "folder",
+              "goal",
+              "goalFolder",
+              "list",
+              "space",
+              "task",
+              "view"
+            ]
+          }
+        },
+        {
+          "name": "entity_id",
+          "in": "path",
+          "description": "The ID of the object or location.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/publicgetaclentries"
+    },
+    {
       "id": "getParentEntityAttachments",
       "version": "v3",
       "method": "GET",
@@ -14926,23 +16332,33 @@
         {
           "name": "entity_type",
           "in": "path",
-          "description": "The entity type. Options include `attachments` for tasks and `custom_fields` for a File type Custom Field.",
+          "description": "The type of entity whose attachments to return. Use `tasks` for a task, `custom_fields` for a File Custom Field, `chat_channels` for a Channel, `comments` for a comment, and `attachments` for an attachment, to return the files attached to it. The other accepted values are `docs`, `posts`, `reminders`, `views` and `widgets`.",
           "required": true,
           "schema": {
             "type": "string",
+            "example": "tasks",
             "enum": [
               "attachments",
-              "custom_fields"
+              "chat_channels",
+              "comments",
+              "custom_fields",
+              "docs",
+              "posts",
+              "reminders",
+              "tasks",
+              "widgets",
+              "views"
             ]
           }
         },
         {
           "name": "entity_id",
           "in": "path",
-          "description": "The ID of the task or Custom Field.",
+          "description": "The ID of the entity of type {entity_type}, such as a task ID or a Custom Field ID.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "9309dfng5"
           }
         },
         {
@@ -14994,23 +16410,27 @@
         {
           "name": "entity_type",
           "in": "path",
-          "description": "The entity type. Options include `attachments` for tasks or `custom_fields` for a Files Custom Field.",
+          "description": "The type of entity to attach the file to. Use `tasks` for a task, `custom_fields` for a File Custom Field, `chat_channels` for a new chat message or post in a Channel, and `comments` for a reply in a chat thread. A `chat_channels` or `comments` upload stays hidden until a chat message or reply references it; an upload to a task or Doc comment is created but never shown on that comment.",
           "required": true,
           "schema": {
             "type": "string",
+            "example": "tasks",
             "enum": [
-              "attachments",
-              "custom_fields"
+              "chat_channels",
+              "comments",
+              "custom_fields",
+              "tasks"
             ]
           }
         },
         {
           "name": "entity_id",
           "in": "path",
-          "description": "The ID of the task or Custom Field.",
+          "description": "The ID of the entity of type {entity_type}, such as a task ID or a Custom Field ID.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "9309dfng5"
           }
         }
       ],
@@ -15021,11 +16441,24 @@
             "schema": {
               "type": "object",
               "properties": {
+                "attachment": {
+                  "description": "The file to upload. Send one file under the `attachment` form field.",
+                  "type": "string",
+                  "format": "binary"
+                },
+                "thumbnail": {
+                  "description": "An image to show as the preview of the attachment.",
+                  "type": "string",
+                  "format": "binary"
+                },
                 "filename": {
-                  "description": "Override the filename of the attachment",
+                  "description": "Override the filename of the attachment.",
                   "type": "string"
                 }
-              }
+              },
+              "required": [
+                "attachment"
+              ]
             }
           }
         }
@@ -15033,13 +16466,106 @@
       "documentation": "https://developer.clickup.com/reference/postentityattachment"
     },
     {
-      "id": "publicPatchAcl",
+      "id": "getAiCreditUsagePublic",
       "version": "v3",
-      "method": "PATCH",
-      "path": "/workspaces/{workspace_id}/{object_type}/{object_id}/acls",
-      "cli": "v3-public-patch-acl",
-      "tool": "clickupfy_api_v3_public_patch_acl",
-      "group": "Acls",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/ai_credit_usage",
+      "cli": "v3-get-ai-credit-usage-public",
+      "tool": "clickupfy_api_v3_get_ai_credit_usage_public",
+      "group": "AI Credit Usage",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "description": "The calendar month to report, in YYYY-MM format (UTC). Defaults to the current month.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "example": "2026-11",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getaicreditusagepublic"
+    },
+    {
+      "id": "getAiCreditUsageRowsPublic",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/ai_credit_usage/rows",
+      "cli": "v3-get-ai-credit-usage-rows-public",
+      "tool": "clickupfy_api_v3_get_ai_credit_usage_rows_public",
+      "group": "AI Credit Usage",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "description": "The calendar month to report, in YYYY-MM format (UTC). Defaults to the current month.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "example": "2026-11",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getaicreditusagerowspublic"
+    },
+    {
+      "id": "deleteAttachment",
+      "version": "v3",
+      "method": "DELETE",
+      "path": "/workspaces/{workspace_id}/attachments/{attachment_id}",
+      "cli": "v3-delete-attachment",
+      "tool": "clickupfy_api_v3_delete_attachment",
+      "group": "Attachments",
       "readOnly": false,
       "deprecated": false,
       "authenticated": true,
@@ -15047,236 +16573,25 @@
         {
           "name": "workspace_id",
           "in": "path",
+          "description": "The ID of the Workspace.",
           "required": true,
           "schema": {
-            "description": "The ID of the Workspace.",
-            "type": "number"
+            "type": "integer"
           }
         },
         {
-          "name": "object_type",
+          "name": "attachment_id",
           "in": "path",
-          "description": "ObjectType",
+          "description": "The ID of the attachment.",
           "required": true,
           "schema": {
-            "description": "Any object that can be shared in a Workspace. For example, `customField`, `dashboard`, `folder`, `goal`, `goalFolder`, `list`, `space`, `task`, and `view`.",
             "type": "string",
-            "enum": [
-              "approval",
-              "attachment",
-              "attachmentAccess",
-              "banWorkspace",
-              "checklist",
-              "checklistItem",
-              "checklistTemplateAccess",
-              "comment",
-              "commentThread",
-              "commentsLastReadAt",
-              "customField",
-              "customFieldAccess",
-              "customItem",
-              "customPermissionLevel",
-              "dashboard",
-              "dashboardAccess",
-              "doc",
-              "docAccess",
-              "folder",
-              "folderDescendantsSet",
-              "folderTemplateAccess",
-              "form",
-              "formulaValue",
-              "foundationalJob",
-              "goal",
-              "goalAccess",
-              "goalFolder",
-              "goalFolderAccess",
-              "hierarchy",
-              "list",
-              "listDescendantsPoints",
-              "listDescendantsSet",
-              "listDescendantsTimeEstimates",
-              "listTemplateAccess",
-              "notepad",
-              "page",
-              "pageAccess",
-              "post",
-              "reminder",
-              "reminderAccess",
-              "rolledUpFieldValue",
-              "scheduledComment",
-              "space",
-              "spaceDescendantsSet",
-              "spaceTemplateAccess",
-              "task",
-              "taskAccess",
-              "taskHistory",
-              "taskProperty",
-              "taskTemplateAccess",
-              "template",
-              "user",
-              "userAccess",
-              "userGroup",
-              "userHierarchy",
-              "userPresence",
-              "view",
-              "viewAccess",
-              "viewTemplateAccess",
-              "whiteboard",
-              "whiteboardAccess",
-              "widget",
-              "workscheduleScheduleExceptions",
-              "workscheduleWorkweekSchedule",
-              "workspace",
-              "workspaceDescendantsSet"
-            ]
-          }
-        },
-        {
-          "name": "object_id",
-          "in": "path",
-          "description": "The ID of the object to share.",
-          "required": true,
-          "schema": {
-            "type": "string"
+            "example": "9f5c1b2e-4d3a-4f7e-9c6b-1a2d3e4f5a6b.png"
           }
         }
       ],
-      "request": {
-        "required": true,
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "properties": {
-                "private": {
-                  "description": "The privacy of an object or location.",
-                  "type": "boolean"
-                },
-                "entries": {
-                  "description": "The user or user group (Team) you wish to give, remove, or edit permissions.",
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "description": "The type of ID. Options are `user` or `group`.",
-                        "type": "string",
-                        "enum": [
-                          "user",
-                          "group"
-                        ]
-                      },
-                      "id": {
-                        "description": "The ID of the user or user group (Team) you wish to give, remove, or edit permissions.",
-                        "type": "string"
-                      },
-                      "permission_level": {
-                        "description": "The permission level you wish to give to user or user group (Team). `1`=read, `3` = comment, `4`= edit, `5`= create, and `null`= remove access.",
-                        "type": "number",
-                        "enum": [
-                          1,
-                          3,
-                          4,
-                          5
-                        ]
-                      },
-                      "from_group_id": {
-                        "description": "If the user ACL entry was expanded from a group, this is the group's ID",
-                        "type": "string"
-                      },
-                      "from_parent_type": {
-                        "description": "Any object that can be shared in a Workspace. For example, `customField`, `dashboard`, `folder`, `goal`, `goalFolder`, `list`, `space`, `task`, and `view`.",
-                        "type": "string",
-                        "enum": [
-                          "approval",
-                          "attachment",
-                          "attachmentAccess",
-                          "banWorkspace",
-                          "checklist",
-                          "checklistItem",
-                          "checklistTemplateAccess",
-                          "comment",
-                          "commentThread",
-                          "commentsLastReadAt",
-                          "customField",
-                          "customFieldAccess",
-                          "customItem",
-                          "customPermissionLevel",
-                          "dashboard",
-                          "dashboardAccess",
-                          "doc",
-                          "docAccess",
-                          "folder",
-                          "folderDescendantsSet",
-                          "folderTemplateAccess",
-                          "form",
-                          "formulaValue",
-                          "foundationalJob",
-                          "goal",
-                          "goalAccess",
-                          "goalFolder",
-                          "goalFolderAccess",
-                          "hierarchy",
-                          "list",
-                          "listDescendantsPoints",
-                          "listDescendantsSet",
-                          "listDescendantsTimeEstimates",
-                          "listTemplateAccess",
-                          "notepad",
-                          "page",
-                          "pageAccess",
-                          "post",
-                          "reminder",
-                          "reminderAccess",
-                          "rolledUpFieldValue",
-                          "scheduledComment",
-                          "space",
-                          "spaceDescendantsSet",
-                          "spaceTemplateAccess",
-                          "task",
-                          "taskAccess",
-                          "taskHistory",
-                          "taskProperty",
-                          "taskTemplateAccess",
-                          "template",
-                          "user",
-                          "userAccess",
-                          "userGroup",
-                          "userHierarchy",
-                          "userPresence",
-                          "view",
-                          "viewAccess",
-                          "viewTemplateAccess",
-                          "whiteboard",
-                          "whiteboardAccess",
-                          "widget",
-                          "workscheduleScheduleExceptions",
-                          "workscheduleWorkweekSchedule",
-                          "workspace",
-                          "workspaceDescendantsSet"
-                        ]
-                      },
-                      "from_parent_id": {
-                        "description": "If set, this ACL entry was expanded from a parent with this id.  Will be undefined if parent is not accessible.",
-                        "type": "string"
-                      },
-                      "calculated": {
-                        "description": "If set, this ACL entry was calculated from the user's attributes (e.g. the user is the owner of the object)",
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "id"
-                    ]
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "documentation": "https://developer.clickup.com/reference/publicpatchacl"
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/deleteattachment"
     },
     {
       "id": "queryAuditLog",
@@ -15285,7 +16600,7 @@
       "path": "/workspaces/{workspace_id}/auditlogs",
       "cli": "v3-query-audit-log",
       "tool": "clickupfy_api_v3_query_audit_log",
-      "group": "Auditlogs",
+      "group": "Audit Logs",
       "readOnly": true,
       "deprecated": false,
       "authenticated": true,
@@ -15293,10 +16608,31 @@
         {
           "name": "workspace_id",
           "in": "path",
+          "description": "The ID of the Workspace.",
           "required": true,
           "schema": {
-            "description": "The ID of the Workspace.",
             "type": "number"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page. Default: 100, Max: 100",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 100,
+            "maximum": 100,
+            "minimum": 1
           }
         }
       ],
@@ -15308,187 +16644,209 @@
               "type": "object",
               "properties": {
                 "filter": {
-                  "description": "A filter containing the criteria to filter logs by.",
+                  "description": "The criteria to filter logs by.",
                   "allOf": [
                     {
                       "type": "object",
                       "properties": {
-                        "workspaceId": {
-                          "description": "The ID of the Workspace.",
-                          "type": "object"
-                        },
                         "userId": {
-                          "description": "The user ID. This can be a single user or multiple.",
+                          "description": "The IDs of the users whose events to return.",
                           "type": "array",
                           "items": {
                             "type": "string"
-                          }
-                        },
-                        "userEmail": {
-                          "description": "User emails. This can be a single email or multiple.",
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
+                          },
+                          "example": [
+                            "182"
+                          ]
                         },
                         "eventType": {
-                          "description": "Types of events to filter by. Options include `USER_LOGIN`, `USER_LOGOUT`, `CHANGE_2FA`, `CHANGE_PASSWORD`, `CHANGE_EMAIL`, `JOIN_WORKSPACE`, `LEAVE_WORKSPACE`, `REMOVE_FROM_WORKSPACE`, `RESET_PASSWORD`, `ROLE_CHANGE`, `SCIM_PROVISION`, `SCIM_DEPROVISION`, `SCIM_UPDATE`, `ADVANCED_SETTINGS_UPDATED`, `CHANGE_ROLE_PERMISSIONS`, `INVITE_TO_WORKSPACE`, `CHANGE_USER_ROLE`, `CHANGE_SSO_POLICY`, `CHANGE_2FA_POLICY`, `CUSTOM_ROLE_CREATED`, `CUSTOM_ROLE_UPDATED`, `CUSTOM_ROLE_DELETED`, `SCIM_GROUP_CREATED`, `SCIM_GROUP_UPDATED`, `SCIM_GROUP_DELETED`, `TEAM_CREATED`, `TEAM_DELETED`, `TEAM_EDITED`, `TEAM_MEMBER_ADDED`, `TEAM_MEMBER_REMOVED`, `SSO_CONFIG_UPDATED`, `TASK_CREATED`, `TASK_ARCHIVED`, `TASK_DELETED`, `TASK_RESTORED`, `TASK_UNARCHIVED`, `TASK_STATUS_CHANGED`, `TASK_PRIORITY_CHANGED`, `TASK_ASSIGNEES_CHANGED`, and `TASK_CUSTOM_FIELD_VALUES_CHANGED`.",
-                          "type": "string",
-                          "enum": [
-                            "USER_LOGIN",
-                            "USER_LOGOUT",
-                            "CHANGE_2FA",
-                            "CHANGE_EMAIL",
-                            "CHANGE_PASSWORD",
-                            "JOIN_WORKSPACE",
-                            "LEAVE_WORKSPACE",
-                            "RESET_PASSWORD",
-                            "ROLE_CHANGE",
-                            "SCIM_DEPROVISION",
-                            "SCIM_PROVISION",
-                            "SCIM_UPDATE",
-                            "SECURE_LOGIN_EMAIL_SENT",
-                            "ADVANCED_SETTINGS_UPDATED",
-                            "CHANGE_2FA_POLICY",
-                            "CHANGE_ROLE_PERMISSIONS",
-                            "CHANGE_SSO_POLICY",
-                            "CHANGE_USER_ROLE",
-                            "CUSTOM_ROLE_CREATED",
-                            "CUSTOM_ROLE_DELETED",
-                            "CUSTOM_ROLE_UPDATED",
-                            "TEAM_CREATED",
-                            "TEAM_DELETED",
-                            "TEAM_EDITED",
-                            "TEAM_MEMBER_ADDED",
-                            "TEAM_MEMBER_REMOVED",
-                            "INVITE_TO_WORKSPACE",
-                            "REMOVE_FROM_WORKSPACE",
-                            "SCIM_GROUP_CREATED",
-                            "SCIM_GROUP_DELETED",
-                            "SCIM_GROUP_UPDATED",
-                            "SSO_CONFIG_UPDATED",
-                            "TASK_ARCHIVED",
-                            "TASK_ASSIGNEES_CHANGED",
-                            "TASK_CREATED",
-                            "TASK_CUSTOM_FIELD_VALUES_CHANGED",
-                            "TASK_DELETED",
-                            "TASK_PRIORITY_CHANGED",
-                            "TASK_RESTORED",
-                            "TASK_STATUS_CHANGED",
-                            "TASK_UNARCHIVED",
-                            "FIELD_CONVERTED",
-                            "FIELD_CREATED",
-                            "FIELD_DROPDOWN_OPTIONS_CREATED",
-                            "FIELD_DROPDOWN_OPTIONS_REMOVED",
-                            "FIELD_DROPDOWN_OPTIONS_UPDATED",
-                            "FIELD_DUPLICATED",
-                            "FIELD_GROUP_MEMBER_PERMISSION_REMOVED",
-                            "FIELD_GROUP_MEMBER_PERMISSION_SET",
-                            "FIELD_LABEL_OPTIONS_CREATED",
-                            "FIELD_LABEL_OPTIONS_REMOVED",
-                            "FIELD_LABEL_OPTIONS_UPDATED",
-                            "FIELD_LOCATION_ADDED",
-                            "FIELD_LOCATION_REMOVED",
-                            "FIELD_LOCATION_UPDATED",
-                            "FIELD_MEMBER_PERMISSION_REMOVED",
-                            "FIELD_MEMBER_PERMISSION_SET",
-                            "FIELD_MERGED",
-                            "FIELD_PERMANENTLY_REMOVED",
-                            "FIELD_REMOVED",
-                            "FIELD_RESTORED",
-                            "FIELD_UPDATED"
+                          "description": "The types of events to return.",
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "APP_CONNECTION_CREATED",
+                              "APP_CONNECTION_UPDATED",
+                              "APP_CONNECTION_DELETED",
+                              "USER_LOGIN",
+                              "USER_LOGOUT",
+                              "CHANGE_2FA",
+                              "CHANGE_EMAIL",
+                              "CHANGE_PASSWORD",
+                              "JOIN_WORKSPACE",
+                              "LEAVE_WORKSPACE",
+                              "RESET_PASSWORD",
+                              "SCIM_DEPROVISION",
+                              "SCIM_PROVISION",
+                              "SCIM_UPDATE",
+                              "SECURE_LOGIN_EMAIL_SENT",
+                              "ADVANCED_SETTINGS_UPDATED",
+                              "AI_MODEL_ACCESS_POLICY_UPDATED",
+                              "CHANGE_2FA_POLICY",
+                              "CHANGE_ROLE_PERMISSIONS",
+                              "CHANGE_USER_ROLE",
+                              "CUSTOM_ROLE_CREATED",
+                              "CUSTOM_ROLE_DELETED",
+                              "CUSTOM_ROLE_UPDATED",
+                              "GOVERNANCE_UPDATED",
+                              "ROLE_ASSIGNMENT_EDITED",
+                              "TEAM_CREATED",
+                              "TEAM_DELETED",
+                              "TEAM_EDITED",
+                              "TEAM_MANAGEMENT_CHANGED",
+                              "TEAM_MEMBER_ADDED",
+                              "TEAM_MEMBER_REMOVED",
+                              "INVITE_TO_WORKSPACE",
+                              "MEMBER_PERMISSION_OVERRIDES_UPDATED",
+                              "NOTIFICATION_PRESET_CREATED",
+                              "NOTIFICATION_PRESET_DELETED",
+                              "NOTIFICATION_PRESET_UPDATED",
+                              "NOTIFICATION_ROLE_DEFAULT_FORCE_APPLIED",
+                              "NOTIFICATION_ROLE_DEFAULT_UPDATED",
+                              "PERMISSION_SET_CREATED",
+                              "PERMISSION_SET_DELETED",
+                              "PERMISSION_SET_UPDATED",
+                              "REMOVE_FROM_WORKSPACE",
+                              "SCIM_GROUP_CREATED",
+                              "SCIM_GROUP_DELETED",
+                              "SCIM_GROUP_UPDATED",
+                              "SSO_CONFIG_UPDATED",
+                              "WEBSITE_WIDGET_ALLOWED_DOMAINS_UPDATED",
+                              "WEBSITE_WIDGET_ASSIGNEES_UPDATED",
+                              "WEBSITE_WIDGET_CAPS_UPDATED",
+                              "WEBSITE_WIDGET_CREATED",
+                              "WEBSITE_WIDGET_DISABLED",
+                              "WEBSITE_WIDGET_ENABLED",
+                              "WEBSITE_WIDGET_LIST_UPDATED",
+                              "WORKSPACE_NOTETAKER_SETTINGS_UPDATED",
+                              "TASK_ARCHIVED",
+                              "TASK_ASSIGNEES_CHANGED",
+                              "TASK_CREATED",
+                              "TASK_CUSTOM_FIELD_VALUES_CHANGED",
+                              "TASK_DELETED",
+                              "TASK_PRIORITY_CHANGED",
+                              "TASK_RESTORED",
+                              "TASK_STATUS_CHANGED",
+                              "TASK_UNARCHIVED",
+                              "CHAT_DELETED",
+                              "CHAT_MOVED",
+                              "CHAT_RENAMED",
+                              "CHAT_RESTORED",
+                              "FOLDER_DEFAULT_PERMISSION_LEVEL_UPDATED",
+                              "FOLDER_SHARING_SETTINGS_UPDATED",
+                              "LIST_DEFAULT_PERMISSION_LEVEL_UPDATED",
+                              "LIST_SHARING_SETTINGS_UPDATED",
+                              "SPACE_DEFAULT_PERMISSION_LEVEL_UPDATED",
+                              "SPACE_SHARING_SETTINGS_UPDATED",
+                              "FIELD_AVAILABILITY_CONVERTED",
+                              "FIELD_CONVERTED",
+                              "FIELD_CREATED",
+                              "FIELD_DROPDOWN_OPTIONS_CREATED",
+                              "FIELD_DROPDOWN_OPTIONS_REMOVED",
+                              "FIELD_DROPDOWN_OPTIONS_UPDATED",
+                              "FIELD_DUPLICATED",
+                              "FIELD_GROUP_MEMBER_PERMISSION_REMOVED",
+                              "FIELD_GROUP_MEMBER_PERMISSION_SET",
+                              "FIELD_LABEL_OPTIONS_CREATED",
+                              "FIELD_LABEL_OPTIONS_REMOVED",
+                              "FIELD_LABEL_OPTIONS_UPDATED",
+                              "FIELD_LOCATION_ADDED",
+                              "FIELD_LOCATION_REMOVED",
+                              "FIELD_LOCATION_UPDATED",
+                              "FIELD_MEMBER_PERMISSION_REMOVED",
+                              "FIELD_MEMBER_PERMISSION_SET",
+                              "FIELD_MERGED",
+                              "FIELD_PERMANENTLY_REMOVED",
+                              "FIELD_REMOVED",
+                              "FIELD_RESTORED",
+                              "FIELD_TASK_TYPES_UPDATED",
+                              "FIELD_UPDATED",
+                              "CUSTOM_ITEM_CREATED",
+                              "CUSTOM_ITEM_DELETED",
+                              "CUSTOM_ITEM_LOCATION_ADDED",
+                              "CUSTOM_ITEM_LOCATION_REMOVED",
+                              "CUSTOM_ITEM_LOCATION_UPDATED",
+                              "WORKSPACE_EXPORTED",
+                              "CHAT_EXPORT_STARTED",
+                              "CHAT_EXPORT_DOWNLOADED",
+                              "VIEW_EXPORTED",
+                              "LIST_VIEW_EXPORTED",
+                              "BOARD_VIEW_EXPORTED",
+                              "TABLE_VIEW_EXPORTED",
+                              "GANTT_VIEW_EXPORTED",
+                              "CALENDAR_VIEW_EXPORTED",
+                              "TIMELINE_VIEW_EXPORTED",
+                              "ACTIVITY_VIEW_EXPORTED",
+                              "WORKLOAD_VIEW_EXPORTED",
+                              "TEAM_VIEW_EXPORTED",
+                              "MAP_VIEW_EXPORTED",
+                              "MIND_MAP_VIEW_EXPORTED",
+                              "DOC_EXPORTED",
+                              "PAGE_EXPORTED",
+                              "WIDGET_EXPORTED",
+                              "DASHBOARD_EXPORTED",
+                              "GANTT_EXPORTED",
+                              "AUTOMATION_CREATED",
+                              "AUTOMATION_DUPLICATED",
+                              "AUTOMATION_UPDATED",
+                              "AUTOMATION_ENABLED",
+                              "AUTOMATION_DISABLED",
+                              "AUTOMATION_DELETED",
+                              "AUTOMATIONS_BULK_DISABLED"
+                            ]
+                          },
+                          "example": [
+                            "CHANGE_PASSWORD"
                           ]
                         },
                         "eventStatus": {
-                          "description": "Status of events you're filtering by. Options include `success`, `failed`, `started`, `completed`, `error`, `system_error`.",
-                          "type": "string",
-                          "enum": [
-                            "success",
-                            "failed",
-                            "warn",
-                            "skipped",
-                            "started",
-                            "completed",
-                            "error",
-                            "system_error"
+                          "description": "The statuses of events to return.",
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "success",
+                              "failed",
+                              "warn",
+                              "skipped",
+                              "condition_not_met",
+                              "started",
+                              "completed",
+                              "error",
+                              "system_error"
+                            ]
+                          },
+                          "example": [
+                            "failed"
                           ]
                         },
                         "startTime": {
-                          "description": "The start time to begin paginating your logs.",
-                          "type": "number"
+                          "description": "Only return events that started at or after this time, in Unix epoch milliseconds. A time older than the Workspace's audit log retention is replaced by the start of the retention window.",
+                          "type": "integer",
+                          "example": 1718754539000
                         },
                         "endTime": {
-                          "description": "The end time to begin paginating your logs.",
-                          "type": "number"
+                          "description": "Only return events that started at or before this time, in Unix epoch milliseconds.",
+                          "type": "integer",
+                          "example": 1727221739000
                         }
                       }
                     }
                   ]
                 },
                 "applicability": {
-                  "description": "Type of logs to filter by. Options include `auth-and-security`, `custom-fields`, `hierarchy-activity` and `user-activity`. Most use cases will use `auth-and-security`.",
+                  "description": "The type of logs to return. Most use cases use `auth-and-security`.",
                   "type": "string",
+                  "example": "auth-and-security",
                   "enum": [
                     "agent-settings-activity",
                     "auth-and-security",
+                    "chat-activity",
                     "custom-fields",
                     "hierarchy-activity",
                     "user-activity",
                     "other-activity"
                   ]
-                },
-                "pagination": {
-                  "description": "The pagination request determines where logs should start and how many to return.",
-                  "allOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "pageRows": {
-                          "description": "The number of rows to return.",
-                          "type": "number"
-                        },
-                        "pageTimestamp": {
-                          "description": "The timestamp to index on. This should be the timestamp of the last row on the previous page. If you are requesting the first page, this should be the current timestamp.",
-                          "type": "number"
-                        },
-                        "pageDirection": {
-                          "description": "Pagination direction. This should be set to `before` for most use cases. Options include `before` and `after`."
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            },
-            "examples": {
-              "Required": {
-                "value": {
-                  "applicability": "auth-and-security"
-                }
-              },
-              "All": {
-                "value": {
-                  "applicability": "auth-and-security",
-                  "filter": {
-                    "workspaceId": "123456",
-                    "userId": [
-                      "182"
-                    ],
-                    "userEmail": [
-                      "user@company.com"
-                    ],
-                    "eventType": [
-                      "CHANGE_PASSWORD"
-                    ],
-                    "eventStatus": "failed",
-                    "startTime": 1718754539000,
-                    "endTime": 1727221739000
-                  },
-                  "pagination": {
-                    "pageRows": 10,
-                    "pageTimestamp": 1727221739000,
-                    "pageDirection": "before"
-                  }
                 }
               }
             }
@@ -15496,45 +16854,6 @@
         }
       },
       "documentation": "https://developer.clickup.com/reference/queryauditlog"
-    },
-    {
-      "id": "getSubtypes",
-      "version": "v3",
-      "method": "GET",
-      "path": "/workspaces/{workspace_id}/comments/types/{comment_type}/subtypes",
-      "cli": "v3-get-subtypes",
-      "tool": "clickupfy_api_v3_get_subtypes",
-      "group": "Comments",
-      "readOnly": true,
-      "deprecated": false,
-      "authenticated": true,
-      "parameters": [
-        {
-          "name": "workspace_id",
-          "in": "path",
-          "description": "ID of the logged-in user's Workspace.",
-          "required": true,
-          "schema": {
-            "type": "integer"
-          }
-        },
-        {
-          "name": "comment_type",
-          "in": "path",
-          "required": true,
-          "schema": {
-            "type": "string",
-            "enum": [
-              "post",
-              "ai",
-              "syncup",
-              "ai_via_brain"
-            ]
-          }
-        }
-      ],
-      "request": {},
-      "documentation": "https://developer.clickup.com/reference/getsubtypes"
     },
     {
       "id": "searchDocsPublic",
@@ -15560,10 +16879,11 @@
         {
           "name": "id",
           "in": "query",
-          "description": "Filter results to Docs created by the user with the given Doc ID.",
+          "description": "The ID of a Doc. Returns only that Doc.",
           "required": false,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "99zt8e1-175"
           }
         },
         {
@@ -15572,51 +16892,58 @@
           "description": "Filter results to Docs created by the user with the given user ID.",
           "required": false,
           "schema": {
-            "type": "number"
+            "type": "number",
+            "example": 183
           }
         },
         {
           "name": "deleted",
           "in": "query",
-          "description": "Filter results to return deleted Docs.",
+          "description": "Filter results to deleted Docs.",
           "required": false,
           "schema": {
             "type": "boolean",
+            "example": false,
             "default": false
           }
         },
         {
           "name": "archived",
           "in": "query",
-          "description": "Filter results to return archived Docs.",
+          "description": "Filter results to archived Docs.",
           "required": false,
           "schema": {
             "type": "boolean",
+            "example": false,
             "default": false
           }
         },
         {
           "name": "parent_id",
           "in": "query",
-          "description": "Filter results to children of a parent Doc with the given parent Doc ID.",
+          "description": "The ID of a parent. Returns only the Docs under that parent.",
           "required": false,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "901300123456"
           }
         },
         {
           "name": "parent_type",
           "in": "query",
-          "description": "Filter results to children of the given parent Doc type. For example, `SPACE`, `FOLDER`, `LIST`, `EVERYTHING`, `WORKSPACE`.",
+          "description": "Filter results to Docs whose parent is of the given type, such as `SPACE`, `FOLDER`, `LIST`, `EVERYTHING` or `WORKSPACE`.",
           "required": false,
           "schema": {
             "type": "string",
+            "example": "LIST",
             "enum": [
+              "1",
               "4",
               "5",
               "6",
               "7",
               "12",
+              "TASK",
               "SPACE",
               "FOLDER",
               "LIST",
@@ -15626,15 +16953,26 @@
           }
         },
         {
+          "name": "page_id",
+          "in": "query",
+          "description": "The ID of a Page. Returns only the Doc that contains that Page.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "example": "99zt8e1-303"
+          }
+        },
+        {
           "name": "limit",
           "in": "query",
           "description": "The maximum number of results to fetch for this page.",
           "required": false,
           "schema": {
             "type": "number",
+            "example": 50,
             "default": 50,
             "maximum": 100,
-            "minimum": 10
+            "minimum": 1
           }
         },
         {
@@ -15643,7 +16981,8 @@
           "description": "The cursor to use to fetch the next page of results.",
           "required": false,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "eyJuZXh0SWQiOiI5OXp0OGUxLTE3NSJ9"
           }
         },
         {
@@ -15652,9 +16991,30 @@
           "description": "The cursor to use to fetch the next page of results. [deprecated]",
           "required": false,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "eyJuZXh0SWQiOiI5OXp0OGUxLTE3NSJ9"
           },
           "deprecated": true
+        },
+        {
+          "name": "created_before",
+          "in": "query",
+          "description": "Filter results to Docs created before this timestamp (Unix timestamp in milliseconds).",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "example": 1700000600000
+          }
+        },
+        {
+          "name": "created_after",
+          "in": "query",
+          "description": "Filter results to Docs created after this timestamp (Unix timestamp in milliseconds).",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "example": 1700000000000
+          }
         }
       ],
       "request": {},
@@ -15692,21 +17052,33 @@
                 "name": {
                   "description": "The name of the new Doc.",
                   "type": "string",
+                  "example": "Product requirements",
                   "default": ""
                 },
                 "parent": {
-                  "description": "The parent of the new Doc.",
+                  "description": "The parent of the new Doc in the hierarchy. Defaults to the Workspace Everything view.",
                   "default": null,
                   "allOf": [
                     {
                       "type": "object",
                       "properties": {
                         "id": {
-                          "type": "string"
+                          "description": "The ID of the parent object. Its format follows the parent `type`.",
+                          "type": "string",
+                          "example": "901300123456"
                         },
                         "type": {
-                          "description": "The parent Doc type. Use `4` for Space, `5` for Folder, `6` for List, `7` for Everything, and `12` for Workspace.",
-                          "type": "number"
+                          "description": "The type of the parent object the `id` refers to: `TASK`, `SPACE`, `FOLDER`, `LIST`, `EVERYTHING` for the Workspace Everything view, or `WORKSPACE` for a Doc with no parent. The numeric code a response returns is also accepted.",
+                          "type": "string",
+                          "example": "LIST",
+                          "enum": [
+                            "TASK",
+                            "SPACE",
+                            "FOLDER",
+                            "LIST",
+                            "EVERYTHING",
+                            "WORKSPACE"
+                          ]
                         }
                       },
                       "required": [
@@ -15716,35 +17088,41 @@
                     }
                   ]
                 },
-                "visibility": {
-                  "description": "The visibility of the new Doc. For example, `PUBLIC` or `PRIVATE`.",
-                  "oneOf": [
-                    {
-                      "description": "The visibility of the new Doc",
-                      "enum": [
-                        "PUBLIC",
-                        "PRIVATE",
-                        "PERSONAL",
-                        "HIDDEN"
-                      ],
-                      "type": "string"
-                    },
-                    {
-                      "description": "The visibility of the new Doc",
-                      "enum": [
-                        1,
-                        2,
-                        3,
-                        4
-                      ],
-                      "type": "number"
-                    }
+                "create_page": {
+                  "description": "Whether to create an empty first page along with the Doc. When false the Doc starts with no pages.",
+                  "type": "boolean",
+                  "example": true,
+                  "default": true
+                },
+                "share_with_team": {
+                  "description": "Whether to grant every member of the Workspace access to the new Doc.",
+                  "type": "boolean",
+                  "example": false
+                },
+                "type": {
+                  "description": "The kind of Doc to create: `STANDARD`, `WIKI` or `MEETING_NOTES`. The numeric code is also accepted.",
+                  "type": "string",
+                  "enum": [
+                    "STANDARD",
+                    "WIKI",
+                    "MEETING_NOTES"
                   ]
                 },
-                "create_page": {
-                  "description": "Create a new page when creating the Doc.",
+                "sidebar_view": {
+                  "description": "Whether the Doc is pinned into the sidebar under its parent. Only valid for parents that render a sidebar entry.",
                   "type": "boolean",
-                  "default": true
+                  "example": false,
+                  "default": false
+                },
+                "visibility": {
+                  "description": "The visibility of the new Doc: `PUBLIC`, `PRIVATE`, `PERSONAL` or `HIDDEN`. Defaults to `PUBLIC`.",
+                  "type": "string",
+                  "enum": [
+                    "PUBLIC",
+                    "PRIVATE",
+                    "PERSONAL",
+                    "HIDDEN"
+                  ]
                 }
               }
             }
@@ -15777,10 +17155,11 @@
         {
           "name": "doc_id",
           "in": "path",
-          "description": "The ID of the doc.",
+          "description": "The ID of the Doc.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "99zt8e1-175"
           }
         }
       ],
@@ -15811,20 +17190,32 @@
         {
           "name": "doc_id",
           "in": "path",
-          "description": "The ID of the doc.",
+          "description": "The ID of the Doc.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "99zt8e1-175"
           }
         },
         {
           "name": "max_page_depth",
           "in": "query",
-          "description": "The maximum depth to retrieve pages and subpages. Use `-1` to return pages and subpages with no depth limit.",
+          "description": "The maximum depth of pages and subpages to return. Use `-1`, or any negative value, to return pages and subpages with no depth limit.",
           "required": false,
           "schema": {
-            "type": "number",
+            "type": "integer",
+            "example": 2,
             "default": -1
+          }
+        },
+        {
+          "name": "target_page_id",
+          "in": "query",
+          "description": "The ID of a Page. Returns only that Page and its subpages; omit it to return the full Doc tree.",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "example": "99zt8e1-303"
           }
         }
       ],
@@ -15855,26 +17246,28 @@
         {
           "name": "doc_id",
           "in": "path",
-          "description": "The ID of the doc.",
+          "description": "The ID of the Doc.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "99zt8e1-175"
           }
         },
         {
           "name": "max_page_depth",
           "in": "query",
-          "description": "The maximum depth to retrieve pages and subpages. Use `-1` to return pages and subpages with no depth limit.",
+          "description": "The maximum depth of pages and subpages to return. Use `-1`, or any negative value, to return pages and subpages with no depth limit.",
           "required": false,
           "schema": {
-            "type": "number",
+            "type": "integer",
+            "example": 2,
             "default": -1
           }
         },
         {
           "name": "content_format",
           "in": "query",
-          "description": "The format to return the page content in. For example, `text/md` for markdown or `text/plain` for plain text.",
+          "description": "The format to return the page content in: `text/md` for Markdown or `text/plain` for plain text.",
           "required": false,
           "schema": {
             "type": "string",
@@ -15913,10 +17306,11 @@
         {
           "name": "doc_id",
           "in": "path",
-          "description": "The ID of the doc.",
+          "description": "The ID of the Doc.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "99zt8e1-175"
           }
         }
       ],
@@ -15928,25 +17322,33 @@
               "type": "object",
               "properties": {
                 "parent_page_id": {
-                  "description": "The ID of the parent page. If this is a root page in the Doc, `parent_page_id` will not be returned.",
-                  "type": "string"
+                  "description": "The ID of the parent page (none if this will be a root page in the Doc).",
+                  "type": "string",
+                  "example": "99zt8e1-291",
+                  "maxLength": 64
                 },
                 "name": {
                   "description": "The name of the new page.",
                   "type": "string",
-                  "default": ""
+                  "example": "Overview",
+                  "default": "",
+                  "maxLength": 1024
                 },
                 "sub_title": {
-                  "description": "The subtitle of the new page.",
-                  "type": "string"
+                  "description": "The subtitle shown under the new page name.",
+                  "type": "string",
+                  "example": "Implementation notes",
+                  "maxLength": 1024
                 },
                 "content": {
                   "default": "",
                   "description": "The content of the new page.",
+                  "example": "{\"ops\":[{\"insert\":\"Hello, world!\\n\"}]}",
+                  "maxLength": 1000000,
                   "type": "string"
                 },
                 "content_format": {
-                  "description": "The format the page content is in. For example, `text/md` for markdown or `text/plain` for plain text.",
+                  "description": "The format the page content is in: `text/md` for Markdown or `text/plain` for plain text.",
                   "type": "string",
                   "default": "text/md",
                   "enum": [
@@ -15985,25 +17387,27 @@
         {
           "name": "doc_id",
           "in": "path",
-          "description": "The ID of the doc.",
+          "description": "The ID of the Doc.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "99zt8e1-175"
           }
         },
         {
           "name": "page_id",
           "in": "path",
-          "description": "The ID of the page",
+          "description": "The ID of the Page. The Page must belong to the Doc named by `docId`.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "99zt8e1-303"
           }
         },
         {
           "name": "content_format",
           "in": "query",
-          "description": "The format to return the page content in. For example, `text/md` for markdown or `text/plain` for plain text.",
+          "description": "The format to return the page content in: `text/md` for Markdown or `text/plain` for plain text.",
           "required": false,
           "schema": {
             "type": "string",
@@ -16042,19 +17446,21 @@
         {
           "name": "doc_id",
           "in": "path",
-          "description": "The ID of the doc.",
+          "description": "The ID of the Doc.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "99zt8e1-175"
           }
         },
         {
           "name": "page_id",
           "in": "path",
-          "description": "The ID of the page",
+          "description": "The ID of the Page. The Page must belong to the Doc named by `docId`.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "99zt8e1-303"
           }
         }
       ],
@@ -16066,21 +17472,41 @@
               "type": "object",
               "properties": {
                 "name": {
-                  "description": "The updated name of the page.",
+                  "description": "The updated name of the page. A new name longer than 1024 characters is rejected; resending the current name is always accepted.",
                   "type": "string",
+                  "example": "Overview",
                   "default": ""
                 },
                 "sub_title": {
-                  "description": "The updateds ubtitle of the page.",
-                  "type": "string"
+                  "description": "The updated subtitle shown under the page name. A new subtitle longer than 1024 characters is rejected; resending the current subtitle is always accepted.",
+                  "type": "string",
+                  "example": "Implementation notes"
                 },
                 "content": {
                   "default": "",
                   "description": "The updated content of the page.",
+                  "example": "{\"ops\":[{\"insert\":\"Hello, world!\\n\"}]}",
+                  "maxLength": 1000000,
                   "type": "string"
                 },
+                "archived": {
+                  "description": "Whether the Page is archived. Sending false un-archives it.",
+                  "type": "boolean",
+                  "example": false
+                },
+                "parent_page_id": {
+                  "description": "Move the page under this parent page within the same doc. Use null to move to the doc root.",
+                  "type": "string",
+                  "example": "99zt8e1-291",
+                  "nullable": true
+                },
+                "position": {
+                  "description": "Move the Page to this position among its siblings (0-based index).",
+                  "type": "number",
+                  "example": 0
+                },
                 "content_edit_mode": {
-                  "description": "The strategy for updating content on the page. For example, `replace`, `append`, or `prepend`.",
+                  "description": "The strategy for updating content on the page: `replace` overwrites it, `append` adds to the end and `prepend` adds to the start.",
                   "type": "string",
                   "default": "replace",
                   "enum": [
@@ -16090,7 +17516,7 @@
                   ]
                 },
                 "content_format": {
-                  "description": "The format the page content is in. For example, `text/md` for markdown or `text/plain` for plain text.",
+                  "description": "The format the page content is in: `text/md` for Markdown or `text/plain` for plain text.",
                   "type": "string",
                   "default": "text/md",
                   "enum": [
@@ -16104,6 +17530,152 @@
         }
       },
       "documentation": "https://developer.clickup.com/reference/editpagepublic"
+    },
+    {
+      "id": "deletePagePublic",
+      "version": "v3",
+      "method": "DELETE",
+      "path": "/workspaces/{workspace_id}/docs/{doc_id}/pages/{page_id}",
+      "cli": "v3-delete-page-public",
+      "tool": "clickupfy_api_v3_delete_page_public",
+      "group": "Docs",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "doc_id",
+          "in": "path",
+          "description": "The ID of the Doc.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "99zt8e1-175"
+          }
+        },
+        {
+          "name": "page_id",
+          "in": "path",
+          "description": "The ID of the Page. The Page must belong to the Doc named by `docId`.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "99zt8e1-303"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/deletepagepublic"
+    },
+    {
+      "id": "publicListPeopleFields",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/people_fields",
+      "cli": "v3-public-list-people-fields",
+      "tool": "clickupfy_api_v3_public_list_people_fields",
+      "group": "People Fields",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/publiclistpeoplefields"
+    },
+    {
+      "id": "getTaskGroupWatchers",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/tasks/{task_id}/group_watchers",
+      "cli": "v3-get-task-group-watchers",
+      "tool": "clickupfy_api_v3_get_task_group_watchers",
+      "group": "Tasks",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "task_id",
+          "in": "path",
+          "description": "The ID of the requested task.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/gettaskgroupwatchers"
     },
     {
       "id": "moveTask",
@@ -16129,7 +17701,7 @@
         {
           "name": "task_id",
           "in": "path",
-          "description": "The ID of the requested Task.",
+          "description": "The ID of the task to move. Supports both task IDs and custom task IDs.",
           "required": true,
           "schema": {
             "type": "string"
@@ -16153,35 +17725,33 @@
               "type": "object",
               "properties": {
                 "move_custom_fields": {
-                  "description": "Add Custom Fields from the current List to the new List.",
+                  "description": "Whether to add the task's Custom Fields from the current List to the new List.",
                   "type": "boolean"
                 },
                 "custom_fields_to_move": {
-                  "description": "An array of Custom Fields IDs to move. This parameter is not required to move all Custom Fields to the new List.",
+                  "description": "The IDs of the Custom Fields to move to the new List. Only used when `move_custom_fields` is `true`. Omit it, or send an empty array, to move all Custom Fields.",
                   "type": "array",
                   "items": {
                     "type": "string"
                   }
                 },
                 "status_mappings": {
-                  "description": "Map the current List statuses to the statuses in the new List. You only need to include the ID of the task's current status and the ID of it's new status.\n \n**Note:** This parameter is required if the task's current status is not available in the new List.",
+                  "description": "Maps statuses from the task's current List to statuses in the new List, by status name.\n\n**Note:** This parameter is required if the task's current status is not available in the new List.",
                   "type": "array",
                   "items": {
                     "type": "object",
                     "properties": {
-                      "source_status_id": {
-                        "description": "The ID of a status from the task's current List.",
-                        "type": "string"
+                      "source_status": {
+                        "description": "The name of a status in the task's current List. Matching is case-insensitive.",
+                        "type": "string",
+                        "example": "in progress"
                       },
-                      "destination_status_id": {
-                        "description": "The ID of the respective status in the new List.",
-                        "type": "string"
+                      "destination_status": {
+                        "description": "The name of the respective status in the new List. Matching is case-insensitive.",
+                        "type": "string",
+                        "example": "done"
                       }
-                    },
-                    "required": [
-                      "source_status_id",
-                      "destination_status_id"
-                    ]
+                    }
                   }
                 }
               }
@@ -16190,6 +17760,188 @@
         }
       },
       "documentation": "https://developer.clickup.com/reference/movetask"
+    },
+    {
+      "id": "getTaskLists",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/tasks/{task_id}/lists",
+      "cli": "v3-get-task-lists",
+      "tool": "clickupfy_api_v3_get_task_lists",
+      "group": "Tasks",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "task_id",
+          "in": "path",
+          "description": "The ID of the requested task.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/gettasklists"
+    },
+    {
+      "id": "getPointEstimates",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/tasks/{task_id}/point_estimates",
+      "cli": "v3-get-point-estimates",
+      "tool": "clickupfy_api_v3_get_point_estimates",
+      "group": "Tasks",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "9012345"
+          }
+        },
+        {
+          "name": "task_id",
+          "in": "path",
+          "description": "The ID of the task. Supports both standard task IDs and custom task IDs.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "86a6dx6mw"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getpointestimates"
+    },
+    {
+      "id": "getTaskTagsPublic",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/tasks/{task_id}/tags",
+      "cli": "v3-get-task-tags-public",
+      "tool": "clickupfy_api_v3_get_task_tags_public",
+      "group": "Tasks",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "task_id",
+          "in": "path",
+          "description": "The ID of the requested task.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/gettasktagspublic"
+    },
+    {
+      "id": "getTimeEstimatesByUser",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/tasks/{task_id}/time_estimates_by_user",
+      "cli": "v3-get-time-estimates-by-user",
+      "tool": "clickupfy_api_v3_get_time_estimates_by_user",
+      "group": "Tasks",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "9012345"
+          }
+        },
+        {
+          "name": "task_id",
+          "in": "path",
+          "description": "The ID of the task. Supports both standard task IDs and custom task IDs.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "86a6dx6mw"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/gettimeestimatesbyuser"
     },
     {
       "id": "replaceTimeEstimatesByUser",
@@ -16209,16 +17961,18 @@
           "description": "The ID of the Workspace.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "9012345"
           }
         },
         {
           "name": "task_id",
           "in": "path",
-          "description": "The ID of the task. This parameter supports task IDs and Custom task IDs.",
+          "description": "The ID of the task. Supports both standard task IDs and custom task IDs.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "86a6dx6mw"
           }
         }
       ],
@@ -16233,19 +17987,19 @@
                 "type": "object",
                 "properties": {
                   "assignee": {
-                    "description": "The user ID of the assignee, or `unassigned` for time estimates that are not assigned to anyone.",
+                    "description": "The user ID of the assignee, or `unassigned` for time that is not assigned to anyone.",
                     "example": 300001,
                     "oneOf": [
                       {
                         "type": "integer",
-                        "description": "Add an unassigned time estimate."
+                        "description": "User ID"
                       },
                       {
                         "type": "string",
                         "enum": [
                           "unassigned"
                         ],
-                        "description": "The user ID of the task assignee."
+                        "description": "Unassigned time"
                       }
                     ]
                   },
@@ -16285,16 +18039,18 @@
           "description": "The ID of the Workspace.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "9012345"
           }
         },
         {
           "name": "task_id",
           "in": "path",
-          "description": "The ID of the task. This parameter supports task IDs and Custom task IDs.",
+          "description": "The ID of the task. Supports both standard task IDs and custom task IDs.",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "86a6dx6mw"
           }
         }
       ],
@@ -16309,19 +18065,19 @@
                 "type": "object",
                 "properties": {
                   "assignee": {
-                    "description": "The user ID of the assignee, or `unassigned` for time estimates that are not assigned to anyone.",
+                    "description": "The user ID of the assignee, or `unassigned` for time that is not assigned to anyone.",
                     "example": 300001,
                     "oneOf": [
                       {
                         "type": "integer",
-                        "description": "Add an unassigned time estimate."
+                        "description": "User ID"
                       },
                       {
                         "type": "string",
                         "enum": [
                           "unassigned"
                         ],
-                        "description": "The user ID of the task assignee."
+                        "description": "Unassigned time"
                       }
                     ]
                   },
@@ -16342,6 +18098,484 @@
         }
       },
       "documentation": "https://developer.clickup.com/reference/updatetimeestimatesbyuser"
+    },
+    {
+      "id": "publicListPeopleFieldValues",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/users/{user_id}/people_field_values",
+      "cli": "v3-public-list-people-field-values",
+      "tool": "clickupfy_api_v3_public_list_people_field_values",
+      "group": "People Fields",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "description": "The ID of the user.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "101"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "include_empty_values",
+          "in": "query",
+          "description": "Also return a row, without a value, for every visible field the user has not set",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/publiclistpeoplefieldvalues"
+    },
+    {
+      "id": "publicSetPeopleFieldValues",
+      "version": "v3",
+      "method": "PATCH",
+      "path": "/workspaces/{workspace_id}/users/{user_id}/people_field_values",
+      "cli": "v3-public-set-people-field-values",
+      "tool": "clickupfy_api_v3_public_set_people_field_values",
+      "group": "People Fields",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "description": "The ID of the user.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "101"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "fields": {
+                  "description": "Field values to set, at most 50.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field_key": {
+                        "description": "Field key.",
+                        "type": "string",
+                        "example": "office_location",
+                        "maxLength": 126
+                      },
+                      "value": {
+                        "description": "The value to set; null clears it. The shape follows field_type: a string for text fields, a number for number fields, a boolean for checkboxes, and a list of user ids for users fields.",
+                        "example": "Austin",
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "object"
+                          }
+                        ],
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "field_key",
+                      "value"
+                    ]
+                  },
+                  "maxItems": 50
+                }
+              },
+              "required": [
+                "fields"
+              ]
+            }
+          }
+        }
+      },
+      "documentation": "https://developer.clickup.com/reference/publicsetpeoplefieldvalues"
+    },
+    {
+      "id": "getPersonalPriorities",
+      "version": "v3",
+      "method": "GET",
+      "path": "/workspaces/{workspace_id}/users/{user_id}/personal_priorities",
+      "cli": "v3-get-personal-priorities",
+      "tool": "clickupfy_api_v3_get_personal_priorities",
+      "group": "Personal Priorities",
+      "readOnly": true,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "description": "The ID of the user whose Personal Priorities to use.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "300001"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/getpersonalpriorities"
+    },
+    {
+      "id": "putPersonalPriority",
+      "version": "v3",
+      "method": "PUT",
+      "path": "/workspaces/{workspace_id}/users/{user_id}/personal_priorities/{task_id}",
+      "cli": "v3-put-personal-priority",
+      "tool": "clickupfy_api_v3_put_personal_priority",
+      "group": "Personal Priorities",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "description": "The ID of the user whose Personal Priorities to use.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "300001"
+          }
+        },
+        {
+          "name": "task_id",
+          "in": "path",
+          "description": "The ID of the task.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "position": {
+                  "description": "Where to put the task, starting at 0 for the top. When the task is not in the Personal Priorities yet, omit it, or pass a position past the end, to add the task at the bottom. When the task is already there, omit it to leave the task where it is.",
+                  "type": "integer",
+                  "example": 0,
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "documentation": "https://developer.clickup.com/reference/putpersonalpriority"
+    },
+    {
+      "id": "movePersonalPriority",
+      "version": "v3",
+      "method": "PATCH",
+      "path": "/workspaces/{workspace_id}/users/{user_id}/personal_priorities/{task_id}",
+      "cli": "v3-move-personal-priority",
+      "tool": "clickupfy_api_v3_move_personal_priority",
+      "group": "Personal Priorities",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "description": "The ID of the user whose Personal Priorities to use.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "300001"
+          }
+        },
+        {
+          "name": "task_id",
+          "in": "path",
+          "description": "The ID of the task.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "position": {
+                  "description": "The new position of the task, starting at 0 for the top. A position past the end moves the task to the bottom.",
+                  "type": "integer",
+                  "example": 0,
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "position"
+              ]
+            }
+          }
+        }
+      },
+      "documentation": "https://developer.clickup.com/reference/movepersonalpriority"
+    },
+    {
+      "id": "removePersonalPriority",
+      "version": "v3",
+      "method": "DELETE",
+      "path": "/workspaces/{workspace_id}/users/{user_id}/personal_priorities/{task_id}",
+      "cli": "v3-remove-personal-priority",
+      "tool": "clickupfy_api_v3_remove_personal_priority",
+      "group": "Personal Priorities",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "description": "The ID of the user whose Personal Priorities to use.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "300001"
+          }
+        },
+        {
+          "name": "task_id",
+          "in": "path",
+          "description": "The ID of the task.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request": {},
+      "documentation": "https://developer.clickup.com/reference/removepersonalpriority"
+    },
+    {
+      "id": "publicSearchPeopleFieldValues",
+      "version": "v3",
+      "method": "POST",
+      "path": "/workspaces/{workspace_id}/users/people_field_values/search",
+      "cli": "v3-public-search-people-field-values",
+      "tool": "clickupfy_api_v3_public_search_people_field_values",
+      "group": "People Fields",
+      "readOnly": false,
+      "deprecated": false,
+      "authenticated": true,
+      "parameters": [
+        {
+          "name": "workspace_id",
+          "in": "path",
+          "description": "The ID of the Workspace.",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "description": "The cursor to use to fetch the next page of results.",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "The maximum number of results to fetch for this page.",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          }
+        }
+      ],
+      "request": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "user_ids": {
+                  "description": "Users to read values for, at most 50. Users the caller may not view are left out of the response.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "101",
+                    "102"
+                  ]
+                },
+                "field_keys": {
+                  "description": "Only return these field keys, at most 100. Required, and non-empty, when include_empty_values is true.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "title",
+                    "department"
+                  ],
+                  "maxItems": 100
+                },
+                "include_empty_values": {
+                  "description": "Whether to return a row for every requested user and field key, without a value when unset. Keys the caller cannot see still yield no row.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "user_ids"
+              ]
+            }
+          }
+        }
+      },
+      "documentation": "https://developer.clickup.com/reference/publicsearchpeoplefieldvalues"
     }
   ]
 }

@@ -168,7 +168,7 @@ equivalente do CLI. Ferramentas destrutivas exigem `confirm: true`.
 | `clickupfy_doc_page_update`       | Atualiza título, subtítulo e/ou conteúdo de uma página.          |
 
 Além dessas, cada operação do catálogo genérico vira uma tool
-`clickupfy_api_<versão>_<slug>`, com 173 operações da API v2 e v3. Em
+`clickupfy_api_<versão>_<slug>`, com 211 operações da API v2 (138) e v3 (73). Em
 `--read-only`, só as operações de leitura são registradas.
 
 Na criação e na atualização, informe apenas os campos que devem ser enviados.

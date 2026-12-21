@@ -348,8 +348,10 @@ rápido para localizar um `page-id`. `doc page update` exige pelo menos um
 campo entre `--name`, `--sub-title`, `--content` e `--file`. `--content` e
 `--file` juntos saem com exit code 2.
 
-A API pública do ClickUp não oferece endpoints para excluir Docs ou páginas,
-reordenar páginas na árvore, nem gerenciar permissões de compartilhamento.
+Os comandos dedicados de Docs não oferecem ações para excluir Docs ou páginas,
+reordenar páginas na árvore, nem gerenciar permissões de compartilhamento; a
+exclusão de páginas (`v3-delete-page-public`) e as ACLs estão disponíveis pelo
+catálogo genérico da API.
 
 ## API genérica
 
@@ -359,9 +361,9 @@ clickupfy api describe <operation>
 clickupfy api call <operation> [options]
 ```
 
-O catálogo cobre as 173 operações das especificações públicas v2 e v3. O
-argumento `<operation>` aceita o `operationId` (`GetTask`), o nome de CLI
-(`v2-get-task`) ou o nome da tool (`clickupfy_api_v2_get_task`).
+O catálogo cobre as 211 operações das especificações públicas v2 (138) e v3
+(73). O argumento `<operation>` aceita o `operationId` (`GetTask`), o nome de
+CLI (`v2-get-task`) ou o nome da tool (`clickupfy_api_v2_get_task`).
 
 ```bash
 clickupfy api list --group Tasks

@@ -4,6 +4,21 @@ Todas as mudanças relevantes do ClickUpfy são registradas neste arquivo. O
 projeto segue versionamento semântico; o fluxo de publicação está em
 `docs/release.md`.
 
+## [1.4.0](https://github.com/promovaweb/clickupfy/compare/v1.3.0...v1.4.0) (2026-12-21)
+
+### Mudança de contrato vinda do ClickUp
+
+- `v3-query-audit-log` (`clickupfy_api_v3_query_audit_log`) segue a OpenAPI atual: a paginação saiu do body (`pagination`) e passou para a query (`cursor` e `limit`).
+
+### Funcionalidades
+
+- O catálogo da API vai de 173 para 211 operações, com as especificações oficiais de 21/12/2026: 38 operações novas na v3 para mensagens agendadas e seguir canais no chat, AI Skills, uso de créditos de IA, leitura de ACL, Personal Priorities, people fields, watchers de grupo, listas, pontos, tags e estimativas por usuário da tarefa, exclusão de página e de anexo e OpenID Connect (`userinfo` e `jwks`). Cada uma vira command em `api call` e tool `clickupfy_api_v3_*` no MCP.
+- `v2-create-task-comment` e `v2-create-threaded-comment` aceitam `comment_markdown`.
+- Os filtros e campos novos da v3 em Docs (busca por `page_id` e datas, `share_with_team`, `type` e `sidebar_view` na criação, `archived`, `parent_page_id` e `position` na edição de página) entram nas tools existentes.
+- O mapa `api/mapa-2026-12-21.csv` passa a sair de `scripts/generate-api-map.ts`, com `--check`.
+- Os nomes de CLI e de tool das 173 operações anteriores não mudaram. O `v3-public-patch-acl` segue com o mesmo nome no caminho novo (`{entity_type}/{entity_id}`).
+- O manual 2.3.0 traz as contagens novas.
+
 ## [1.3.0](https://github.com/promovaweb/clickupfy/compare/v1.2.0...v1.3.0) (2026-12-21)
 
 - `mcp setup --clients antigravity` (alias `agy`) grava o servidor MCP nomeado no arquivo global do Antigravity CLI, `~/.gemini/config/mcp_config.json`, sem chave de API, preservando as entradas existentes e exigindo `--force` para substituir um nome.

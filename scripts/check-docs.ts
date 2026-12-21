@@ -67,7 +67,7 @@ for (const screen of screens) {
 
 const mcp = read("docs/mcp.md");
 const catalog = describeServer();
-// The API catalog registers one tool per OpenAPI operation (173 today). A table
+// The API catalog registers one tool per OpenAPI operation (211 today). A table
 // with every name would bloat docs/mcp.md and the `--skill` output, so those
 // tools count as documented when they come from src/api/catalog.json and
 // docs/mcp.md documents the pattern `clickupfy_api_<versão>_<slug>`.

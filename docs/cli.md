@@ -212,8 +212,8 @@ confirmação sai com 130. Tarefa ou tag inexistente sai com 6.
 ## API
 
 O catálogo genérico cobre os endpoints que os commands dedicados não cobrem.
-Ele é gerado das especificações OpenAPI públicas do ClickUp (173 operações:
-138 da v2 e 35 da v3), fica em `src/api/catalog.json` e entra no binário;
+Ele é gerado das especificações OpenAPI públicas do ClickUp (211 operações:
+138 da v2 e 73 da v3), fica em `src/api/catalog.json` e entra no binário;
 nada é baixado em tempo de execução. O argument `<operation>` aceita o
 `operationId` (`GetTask`), o nome de CLI (`v2-get-task`) ou o nome da tool
 (`clickupfy_api_v2_get_task`).

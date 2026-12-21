@@ -136,7 +136,7 @@ datas. Cores usam `#RRGGBB`.
 Cada operação do catálogo genérico (veja a seção "API" do CLI) vira uma tool
 `clickupfy_api_<versão>_<slug>`, em que `<versão>` é `v2` ou `v3` e `<slug>`
 é o `operationId` em `snake_case`: `GetTask` vira `clickupfy_api_v2_get_task`
-e `getChatChannels` vira `clickupfy_api_v3_get_chat_channels`. São 173 tools,
+e `getChatChannels` vira `clickupfy_api_v3_get_chat_channels`. São 211 tools,
 registradas por padrão como no ClickUpfy 0.9.0. `{{bin}} api list` mostra o
 nome da tool de cada operação e `{{bin}} api describe <tool>` mostra o
 schema de entrada.

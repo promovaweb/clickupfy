@@ -10,7 +10,7 @@ Cobrir endpoints que os commands dedicados não cobrem.
 
 O catálogo nasce das especificações OpenAPI públicas do ClickUp, versionadas
 em `api/v2.json` e `api/v3.json`, com os ajustes de `api/overrides.json`. O
-gerador grava `src/api/catalog.json` (173 operações: 138 da v2 e 35 da v3),
+gerador grava `src/api/catalog.json` (211 operações: 138 da v2 e 73 da v3),
 que entra no binário; nada é baixado em tempo de execução.
 
 - `api list` lista as operações com `id`, `cli`, `tool`, método, caminho,
@@ -62,7 +62,7 @@ que entra no binário; nada é baixado em tempo de execução.
 
 | Tool | Efeito |
 | --- | --- |
-| `clickupfy_api_<versão>_<slug>` (173) | `read` em `GET`; `write` nas demais; destrutiva em `DELETE` (`confirm: true`); só leitura em `--read-only` |
+| `clickupfy_api_<versão>_<slug>` (211) | `read` em `GET`; `write` nas demais; destrutiva em `DELETE` (`confirm: true`); só leitura em `--read-only` |
 
 ## Tasks
 
@@ -94,7 +94,7 @@ que entra no binário; nada é baixado em tempo de execução.
   `team_id`/`workspace_id` (preenchidos pelo perfil) ficam opcionais; no
   0.9.0 o schema os exigia e o agente precisava repeti-los. O parser passou a
   aceitar `-` como valor (`--input -`).
-- 2026-11-13: documentação das tools. Uma tabela com as 173 tools deixaria o
+- 2026-11-13: documentação das tools. Uma tabela com as 211 tools (173 na entrega inicial) deixaria o
   `docs/mcp.md` e o `--skill` com centenas de linhas, então
   `scripts/check-docs.ts` aceita as tools que vêm de `catalog.json` quando o
   `docs/mcp.md` documenta o padrão `clickupfy_api_<versão>_<slug>`; o nome de

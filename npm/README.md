@@ -143,7 +143,7 @@ clickupfy doc page update <doc-id> <page-id> --file notas.md
 
 ### Qualquer endpoint da API
 
-O catálogo cobre as 173 operações das APIs v2 e v3 do ClickUp:
+O catálogo cobre as 211 operações das APIs v2 (138) e v3 (73) do ClickUp:
 
 ```bash
 clickupfy api list --group Tasks

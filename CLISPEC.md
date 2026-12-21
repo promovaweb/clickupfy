@@ -187,7 +187,7 @@ ClickUp localmente: só settings, perfis e credenciais.
 | tool | `clickupfy_doc_page_tree` | Show the page tree of a Doc, without content. | `network` |
 | tool | `clickupfy_doc_page_create` | Create a page, or a sub-page, in an existing Doc. | `network` |
 | tool | `clickupfy_doc_page_update` | Update the title, subtitle and/or content of an existing page. | `network` |
-| tool | `clickupfy_api_<versão>_<slug>` | uma tool por operação do catálogo (173 operações v2 e v3); só leitura em `--read-only` | `network` |
+| tool | `clickupfy_api_<versão>_<slug>` | uma tool por operação do catálogo (211 operações: 138 v2 e 73 v3); só leitura em `--read-only` | `network` |
 | resource | `clickupfy://about` | Binary identity and runtime as JSON. | `read` |
 | resource | `clickupfy://exit-codes` | Exit-code table as JSON. | `read` |
 | resource | `clickupfy://skill` | Full documentation in Markdown. | `read` |
@@ -227,6 +227,7 @@ ClickUp localmente: só settings, perfis e credenciais.
 | 0011 | Overview do ClickUp na TUI | done |
 | 0012 | Distribuição, documentação e merge | done |
 | [0013](specs/0013-coding-agent-compatibility.md) | Coding agent compatibility | done |
+| [0014](specs/0014-api-catalog-december-2026.md) | API catalog refresh (December 2026) | done |
 
 ## Notes
 
@@ -268,3 +269,4 @@ ClickUp localmente: só settings, perfis e credenciais.
 - 2026-11-13: spec 0012 (Distribuição, documentação e merge) closed.
 
 - 2026-12-05: spec 0013 (Coding agent compatibility) closed. Antigravity MCP is opt-in and global; skills target codex, claude-code and antigravity-cli.
+- 2026-12-21: spec 0014 (API catalog refresh, December 2026) closed. The catalog grew from 173 to 211 operations (138 v2, 73 v3), preserving all existing CLI and MCP tool names.
