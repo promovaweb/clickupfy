@@ -4,6 +4,16 @@ Todas as mudanças relevantes do ClickUpfy são registradas neste arquivo. O
 projeto segue versionamento semântico; o fluxo de publicação está em
 `docs/release.md`.
 
+## [1.4.3] - 2027-01-01
+
+<!-- resumo -->
+- Colaboração simplificada por issue no ClickUpfy, com texto pronto para o seu agente de IA abrir erros, ideias ou melhorias.
+<!-- /resumo -->
+
+### Alterado
+
+- Adicionada a seção `## Colabore` no `README.md`, o guia para abrir issues com agente no `CONTRIBUTING.md` e os modelos de issue `erro.yml`, `ideia.yml` e `melhoria.yml`, removendo pedidos de pull request.
+
 ## [1.4.2](https://github.com/promovaweb/clickupfy/compare/v1.4.1...v1.4.2) (2026-12-31)
 
 - O README ganha a seção "Apoio", com as empresas que apoiam a Promovaweb:

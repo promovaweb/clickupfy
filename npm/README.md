@@ -293,6 +293,18 @@ O histórico completo está no [CHANGELOG](https://github.com/promovaweb/clickup
 - **Novidades:** acompanhe o [CHANGELOG](https://github.com/promovaweb/clickupfy/blob/main/CHANGELOG.md) e as
   [releases](https://github.com/promovaweb/clickupfy/releases).
 
+<!-- colaboracao:inicio -->
+## Colabore
+
+Não recebemos pull requests neste repositório. Se você encontrou um erro, teve uma ideia ou quer propor uma melhoria, copie a frase abaixo e cole no seu agente de IA para abrir uma issue:
+
+```text
+Leia https://raw.githubusercontent.com/promovaweb/clickupfy/main/CONTRIBUTING.md e abra para mim uma issue no repositório promovaweb/clickupfy. O que eu quero contar: <escreva aqui o erro, a ideia ou a melhoria, do seu jeito>
+```
+
+Prefere escrever direto pelo navegador? [Abra uma issue no GitHub](https://github.com/promovaweb/clickupfy/issues/new/choose).
+<!-- colaboracao:fim -->
+
 ## Contribuir
 
 Instruções para desenvolver, testar e publicar estão no
