@@ -1,5 +1,23 @@
 # Contribuindo com o ClickUpfy
 
+<!-- colaboracao:inicio -->
+## Abrir uma issue com o seu agente
+
+Este repositório aceita colaborações apenas por issue. Nunca faça fork nem abra pull request. Se a pessoa estiver relatando uma falha de segurança, não abra issue pública: oriente o relato privado conforme o [SECURITY.md](SECURITY.md).
+
+Siga estes passos ao ajudar alguém a colaborar em `promovaweb/clickupfy`:
+
+1. Converse em linguagem simples e pergunte só o que faltar para entender o relato.
+2. Procure issues abertas ou fechadas parecidas em `promovaweb/clickupfy`. Se já existir uma issue sobre o mesmo assunto, sugira comentar nela em vez de abrir outra.
+3. Classifique o relato em um dos três tipos: **erro**, **ideia** ou **melhoria**.
+4. Reúna as informações úteis disponíveis: versão usada, sistema operacional, passos para repetir, resultado esperado, resultado obtido e, quando você souber como corrigir, uma sugestão de ajuste com o arquivo e o trecho envolvido.
+5. Remova do texto qualquer chave, senha, token, e-mail, telefone, caminho pessoal da máquina e informação de cliente antes de mostrar ou enviar.
+6. Siga os campos do modelo de issue correspondente em `.github/ISSUE_TEMPLATE/` (`erro.yml`, `ideia.yml` ou `melhoria.yml`).
+7. Mostre o título e o texto completos para a pessoa revisar e só abra a issue depois que ela responder "pode" ou confirmar de forma clara.
+8. Se você tiver acesso ao GitHub CLI autenticado, crie a issue com `gh issue create --repo promovaweb/clickupfy`. Se não tiver acesso, gere um link `https://github.com/promovaweb/clickupfy/issues/new` já preenchido com `template`, `title` e `body`, mantendo a URL curta para não estourar o limite do navegador (cerca de 2.000 caracteres; se passar, resuma o `body` no link e entregue o texto completo para colar).
+9. Devolva o link da issue criada para a pessoa acompanhar.
+<!-- colaboracao:fim -->
+
 Este guia é para quem desenvolve, revisa ou mantém o ClickUpfy. Para usar a
 ferramenta, leia o [README](README.md).
 
@@ -18,8 +36,7 @@ evoluir o projeto.
 - Para um bug ou uma ideia, abra uma
   [issue](https://github.com/promovaweb/clickupfy/issues) com a versão, o
   sistema operacional e o passo a passo para reproduzir.
-- Uma issue por mudança. Um pull request por issue, salvo quando a mudança
-  depende de outra.
+- Uma issue por mudança, descrevendo o problema ou o comportamento esperado.
 
 ## Ambiente
 
@@ -131,7 +148,7 @@ bun install --frozen-lockfile --os="*" --cpu="*" --libc="*"
 bun run build:all                            # binários de todas as plataformas
 ```
 
-O CI roda `bun run validate` em pull request e em push para `main`
+O CI roda `bun run validate` em push para `main`
 (`.github/workflows/ci.yml`).
 
 ## Monitor de drift da API
@@ -171,12 +188,12 @@ preservando os nomes de CLI e tools MCP já publicados, atualize o mapa em
 - `README.md`: para quem usa a ferramenta. Detalhes de desenvolvimento ficam
   neste arquivo. Ao alterar o README, rode `bun run npm:readme`.
 
-## Commits e pull requests
+## Commits
 
 - Commits em português, no formato convencional (`feat:`, `fix:`, `docs:`,
   `test:`, `chore:`), descrevendo o efeito da mudança.
-- Abra o pull request contra `main` com a spec relacionada, o que mudou e o
-  resultado do `bun run validate`.
+- Vincule cada mudança à issue ou spec relacionada e confirme que
+  `bun run validate` passa sem erros.
 
 ## Releases
 
